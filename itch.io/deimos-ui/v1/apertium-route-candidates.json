@@ -1,0 +1,1401 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-18",
+  "catalogVersion": "wikidata-2026-12-18",
+  "source": "Apertium GitHub submodule trees trunk/staging/nursery/incubator, pinned parent and pair commits listed below",
+  "parentRepositories": {
+    "trunk": {
+      "repository": "apertium/apertium-trunk",
+      "commit": "1a88033947f9168d8e4aff8e668ed9de83163499"
+    },
+    "staging": {
+      "repository": "apertium/apertium-staging",
+      "commit": "e6f4ffeacb4791fe58de49d44c7ed4c92c50d538"
+    },
+    "nursery": {
+      "repository": "apertium/apertium-nursery",
+      "commit": "b7ae34da8b2380cea9c27dcefc14af520129ce57"
+    },
+    "incubator": {
+      "repository": "apertium/apertium-incubator",
+      "commit": "d3f86a605ac956f99af54dd72ff2a18d4e8558fb"
+    }
+  },
+  "candidateRouteCount": 42,
+  "noPathCount": 77,
+  "routes": [
+    {
+      "language": "zh",
+      "name": "Chinese",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-spa",
+          "tier": "trunk",
+          "commit": "204a6e940d6408737cd716931ad46b3b6dce302b",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-zho-spa",
+          "tier": "incubator",
+          "commit": "94698655b7b92960e2b53a73fdc312fa9ac0adf8",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "cmn",
+      "name": "Mandarin",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "es",
+      "name": "Spanish",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-spa",
+          "tier": "trunk",
+          "commit": "204a6e940d6408737cd716931ad46b3b6dce302b",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "hi",
+      "name": "Hindi",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-hin",
+          "tier": "nursery",
+          "commit": "591c18a1ab23c073a2d7708eed88fbfea280ee1e",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "arb",
+      "name": "Standard Arabic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "bn",
+      "name": "Bangla",
+      "candidatePath": [
+        {
+          "repository": "apertium-bn-en",
+          "tier": "incubator",
+          "commit": "7fd3e1656c0020019e22bab949fbf3de20ec89b9",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "ar",
+      "name": "Arabic",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-spa",
+          "tier": "trunk",
+          "commit": "204a6e940d6408737cd716931ad46b3b6dce302b",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-mlt-spa",
+          "tier": "incubator",
+          "commit": "8d8920fbdd962d81caf5ce2a24a5821cd61185e4",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-mlt-ara",
+          "tier": "trunk",
+          "commit": "138f2056897c7f8d6b1d3af26b225c0af27a6531",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "pt",
+      "name": "Portuguese",
+      "candidatePath": [
+        {
+          "repository": "apertium-en-pt",
+          "tier": "nursery",
+          "commit": "5805be78132bbce6de528346aa9b72134a02be03",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "ru",
+      "name": "Russian",
+      "candidatePath": [
+        {
+          "repository": "apertium-rus-eng",
+          "tier": "incubator",
+          "commit": "4e01a02c9303259a0a5541fae94e588c887cdf97",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "ja",
+      "name": "Japanese",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "pa",
+      "name": "Punjabi",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-hin",
+          "tier": "nursery",
+          "commit": "591c18a1ab23c073a2d7708eed88fbfea280ee1e",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-hin-pan",
+          "tier": "incubator",
+          "commit": "2c7f4b80509c87bec25ff7726be24fbef4478e9d",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "fil",
+      "name": "Filipino",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "mr",
+      "name": "Marathi",
+      "candidatePath": [
+        {
+          "repository": "apertium-mar-eng",
+          "tier": "incubator",
+          "commit": "7e3e41e28597c3c50a6f5175c5451c7310f51bfe",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "tr",
+      "name": "Turkish",
+      "candidatePath": [
+        {
+          "repository": "apertium-tr-en",
+          "tier": "incubator",
+          "commit": "89295f48a03e495267bdabb8603f23361500bf40",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "te",
+      "name": "Telugu",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-tel",
+          "tier": "incubator",
+          "commit": "cf461d7ebc5e2a23202c88445e74092e16232413",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "wuu",
+      "name": "Wu Chinese",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ko",
+      "name": "Korean",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "fr",
+      "name": "French",
+      "candidatePath": [
+        {
+          "repository": "apertium-fra-eng",
+          "tier": "incubator",
+          "commit": "b215ccc8d3edb693d5fd7624e48b9e7cb439e93d",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "ms",
+      "name": "Malay",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "de",
+      "name": "German",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-deu",
+          "tier": "nursery",
+          "commit": "8b4e12a235ef582997a4a1c7263a17cbff0ded14",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "vi",
+      "name": "Vietnamese",
+      "candidatePath": [
+        {
+          "repository": "apertium-vi-en",
+          "tier": "incubator",
+          "commit": "0ccc673793b0cd7dcd56d91e9f4806eb2818ec6a",
+          "license": {
+            "spdxId": "CC0-1.0",
+            "name": "Creative Commons Zero v1.0 Universal",
+            "htmlUrl": "https://api.github.com/licenses/cc0-1.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "ta",
+      "name": "Tamil",
+      "candidatePath": [
+        {
+          "repository": "apertium-tam-eng",
+          "tier": "incubator",
+          "commit": "e37e00e4f451e149fd0df706a476ff496be06e06",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "yue",
+      "name": "Yue Chinese",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ur",
+      "name": "Urdu",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-hin",
+          "tier": "nursery",
+          "commit": "591c18a1ab23c073a2d7708eed88fbfea280ee1e",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-urd-hin",
+          "tier": "trunk",
+          "commit": "48387de7a6be55b3b8c1a959f817890f3cdbc478",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "jv",
+      "name": "Javanese",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "it",
+      "name": "Italian",
+      "candidatePath": [
+        {
+          "repository": "apertium-en-it",
+          "tier": "incubator",
+          "commit": "eb01b99d733af637f17ead5c4ab9f8dff1c8f402",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "arz",
+      "name": "Egyptian Arabic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "gu",
+      "name": "Gujarati",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-hin",
+          "tier": "nursery",
+          "commit": "591c18a1ab23c073a2d7708eed88fbfea280ee1e",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-guj-hin",
+          "tier": "incubator",
+          "commit": "c9b8baa8c151506988b8552a5bc37ffda027c0c9",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "pes",
+      "name": "Iranian Persian",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-pes",
+          "tier": "incubator",
+          "commit": "35fbf22697785bc28080d9c72d70e24f3b8713fb",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "bho",
+      "name": "Bhojpuri",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "nan",
+      "name": "Southern Min",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "hak",
+      "name": "Hakka Chinese",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "pcm",
+      "name": "Nigerian Pidgin",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "cjy",
+      "name": "Jin",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "fa",
+      "name": "Persian",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "apc",
+      "name": "Levantine Arabic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ha",
+      "name": "Hausa",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "id",
+      "name": "Indonesian",
+      "candidatePath": [
+        {
+          "repository": "apertium-ind-eng",
+          "tier": "incubator",
+          "commit": "fc5037f0c053b6c514d08ce057b5f4093b4fa2a4",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "kn",
+      "name": "Kannada",
+      "candidatePath": [
+        {
+          "repository": "apertium-mar-eng",
+          "tier": "incubator",
+          "commit": "7e3e41e28597c3c50a6f5175c5451c7310f51bfe",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-kan-mar",
+          "tier": "incubator",
+          "commit": "d92b225f3ae4656420065054c1adf983f57e1f15",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "arq",
+      "name": "Algerian Arabic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "pl",
+      "name": "Polish",
+      "candidatePath": [
+        {
+          "repository": "apertium-en-pl",
+          "tier": "incubator",
+          "commit": "f79fff66893d03cab54e9534c5a6623f8ac9e4d2",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "ps",
+      "name": "Pashto",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "yo",
+      "name": "Yoruba",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "hsn",
+      "name": "Xiang Chinese",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ml",
+      "name": "Malayalam",
+      "candidatePath": [
+        {
+          "repository": "apertium-mal-eng",
+          "tier": "incubator",
+          "commit": "3d10b314bb48cb7ed587f22557cefd19ad3f2db9",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "raj",
+      "name": "Rajasthani",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ory",
+      "name": "Odia",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "mai",
+      "name": "Maithili",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "my",
+      "name": "Burmese",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "su",
+      "name": "Sundanese",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "apd",
+      "name": "Sudanese Arabic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ary",
+      "name": "Moroccan Arabic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ig",
+      "name": "Igbo",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-ibo",
+          "tier": "incubator",
+          "commit": "a2cee8dd6e543b4d019735ffa84b12e1696ff3de",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "nqo",
+      "name": "N’Ko",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "uz",
+      "name": "Uzbek",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-kir",
+          "tier": "incubator",
+          "commit": "c1dd7c54f2922f9d2afbdf3536d37dcd41350a45",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-kir-uzb",
+          "tier": "incubator",
+          "commit": "9d140b2298c81ee532afd8186572c90d9370b094",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "uk",
+      "name": "Ukrainian",
+      "candidatePath": [
+        {
+          "repository": "apertium-en-pl",
+          "tier": "incubator",
+          "commit": "f79fff66893d03cab54e9534c5a6623f8ac9e4d2",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-pol-ukr",
+          "tier": "nursery",
+          "commit": "62c09e04c2fe52852e5736931d82ede3117bf940",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "uzn",
+      "name": "Northern Uzbek",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "sd",
+      "name": "Sindhi",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-hin",
+          "tier": "nursery",
+          "commit": "591c18a1ab23c073a2d7708eed88fbfea280ee1e",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-snd-hin",
+          "tier": "incubator",
+          "commit": "4b3ef0071bf6f3cbeb4a2af2b98073fa050529b8",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "ro",
+      "name": "Romanian",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-cat",
+          "tier": "trunk",
+          "commit": "dbb7d891663fe51460f2327d50385052c9d963f0",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-ron-cat",
+          "tier": "trunk",
+          "commit": "c568b94ec4393199bc5e6d036358574deeb4d017",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "ff",
+      "name": "Fula",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "om",
+      "name": "Oromo",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "tl",
+      "name": "Tagalog",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "nl",
+      "name": "Dutch",
+      "candidatePath": [
+        {
+          "repository": "apertium-en-nl",
+          "tier": "incubator",
+          "commit": "cb947960ab3e4fa7ac211cb8c24bc4e2cea39cac",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "az",
+      "name": "Azerbaijani",
+      "candidatePath": [
+        {
+          "repository": "apertium-tr-en",
+          "tier": "incubator",
+          "commit": "89295f48a03e495267bdabb8603f23361500bf40",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-tur-aze",
+          "tier": "nursery",
+          "commit": "aeadd78809184fad45960813ba570d42e0c9082c",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "aec",
+      "name": "Sa'idi Arabic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "gan",
+      "name": "Gan Chinese",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "awa",
+      "name": "Awadhi",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "am",
+      "name": "Amharic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ku",
+      "name": "Kurdish language",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "pbu",
+      "name": "Northern Pashto",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "mag",
+      "name": "Magahi",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "th",
+      "name": "Thai",
+      "candidatePath": [
+        {
+          "repository": "apertium-tha-eng",
+          "tier": "incubator",
+          "commit": "3e25a00f1954910b0ed02f4f44084e812a74b724",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "skr",
+      "name": "Saraiki",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ln",
+      "name": "Lingala",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "hbs",
+      "name": "Serbo-Croatian",
+      "candidatePath": [
+        {
+          "repository": "apertium-hbs-eng",
+          "tier": "trunk",
+          "commit": "c0143c763712d2fec10182e4cbd6d9b1c2ffab25",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "mg",
+      "name": "Malagasy",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "tzm",
+      "name": "Central Atlas Tamazight",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "km",
+      "name": "Khmer",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "hne",
+      "name": "Chhattisgarhi",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "so",
+      "name": "Somali",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "swh",
+      "name": "Kiswahili",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "tk",
+      "name": "Turkmen",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "za",
+      "name": "Zhuang",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ceb",
+      "name": "Cebuano",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ne",
+      "name": "Nepali",
+      "candidatePath": [
+        {
+          "repository": "apertium-ne-en",
+          "tier": "incubator",
+          "commit": "aa6cbafa81d1ad97a4d29c6f5193285b83f2b7ff",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "acm",
+      "name": "Iraqi Arabic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "sw",
+      "name": "Swahili",
+      "candidatePath": [
+        {
+          "repository": "apertium-swa-eng",
+          "tier": "incubator",
+          "commit": "ab4100d6d257aa3e600106e50d97dd21493a3bff",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "as",
+      "name": "Assamese",
+      "candidatePath": [
+        {
+          "repository": "apertium-asm-eng",
+          "tier": "incubator",
+          "commit": "bd499dd568a728aa1e77b265486d703718b8a4dd",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "si",
+      "name": "Sinhala",
+      "candidatePath": [
+        {
+          "repository": "apertium-si-en",
+          "tier": "incubator",
+          "commit": "5d59e9e925730361ceaad7e6f18528a5531d67fe",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "tts",
+      "name": "Isan",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "kr",
+      "name": "Kanuri",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "mad",
+      "name": "Madurese",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "el",
+      "name": "Modern Greek",
+      "candidatePath": [
+        {
+          "repository": "apertium-ell-eng",
+          "tier": "incubator",
+          "commit": "a6b684e9cca4728ad648b814cadb88c15a9467ef",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "kmr",
+      "name": "Kurmanji",
+      "candidatePath": [
+        {
+          "repository": "apertium-kmr-eng",
+          "tier": "incubator",
+          "commit": "4b6623742f88268b5ff25590cc7573fe568dcc47",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "acw",
+      "name": "Hijazi Saudi",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "fuv",
+      "name": "Nigerian Fulfulde",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "bar",
+      "name": "Bavarian",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "bgc",
+      "name": "Haryanvi",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "mwr",
+      "name": "Marwari",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "tg",
+      "name": "Tajik",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-pes",
+          "tier": "incubator",
+          "commit": "35fbf22697785bc28080d9c72d70e24f3b8713fb",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-tgk-pes",
+          "tier": "nursery",
+          "commit": "993c0b0a1f29e13be4c9e97726160c81dc05d2a9",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "azb",
+      "name": "South Azerbaijani",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ctg",
+      "name": "Chittagonian",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "qu",
+      "name": "Quechua",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ts",
+      "name": "Tsonga",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "kk",
+      "name": "Kazakh",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-kaz",
+          "tier": "trunk",
+          "commit": "6222b9f41516e1be9becf1e35d320e83abd8e5ad",
+          "license": {
+            "spdxId": "GPL-3.0",
+            "name": "GNU General Public License v3.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-3.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "hu",
+      "name": "Hungarian",
+      "candidatePath": [
+        {
+          "repository": "apertium-hun-eng",
+          "tier": "incubator",
+          "commit": "9c50e098f75cf5b89f368b37e7a0b78fad287008",
+          "license": {
+            "spdxId": null,
+            "name": null,
+            "htmlUrl": null,
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    },
+    {
+      "language": "rw",
+      "name": "Kinyarwanda",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "zu",
+      "name": "Zulu",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ny",
+      "name": "Chewa",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "syl",
+      "name": "Sylheti",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ajp",
+      "name": "South Levantine Arabic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "aeb",
+      "name": "Tunisian Arabic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ayn",
+      "name": "Sanʽani Arabic",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "ak",
+      "name": "Akan",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "mnp",
+      "name": "Northern Min",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "yi",
+      "name": "Yiddish",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "pbt",
+      "name": "Southern Pashto",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "rn",
+      "name": "Kirundi",
+      "candidatePath": null,
+      "status": "no-path-in-snapshot"
+    },
+    {
+      "language": "cs",
+      "name": "Czech",
+      "candidatePath": [
+        {
+          "repository": "apertium-eng-spa",
+          "tier": "trunk",
+          "commit": "204a6e940d6408737cd716931ad46b3b6dce302b",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        },
+        {
+          "repository": "apertium-es-cs",
+          "tier": "nursery",
+          "commit": "cbd476d060246cb2b84a83747d463ac2dfcc58bf",
+          "license": {
+            "spdxId": "GPL-2.0",
+            "name": "GNU General Public License v2.0",
+            "htmlUrl": "https://api.github.com/licenses/gpl-2.0",
+            "checkedAt": "2026-12-18"
+          }
+        }
+      ],
+      "status": "candidate-only"
+    }
+  ],
+  "caveat": "A repository path is not proof that a pair builds, has an executable release, is usable for fixed-copy context, or has acceptable output. License API metadata is recorded where GitHub identifies a license; missing SPDX metadata requires manual review. No route is accepted until build, package license text, and output review pass."
+}
