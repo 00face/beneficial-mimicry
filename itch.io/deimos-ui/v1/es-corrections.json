@@ -11,6 +11,23 @@
     "license": "GPL-2",
     "distribution": "Ubuntu noble/universe amd64/all binary packages"
   },
+  "packages": [
+    {"name":"apertium-eng-spa","version":"0.8.1-2","license":"GPL-2"},
+    {"name":"apertium","version":"3.9.4-1build1","license":"GPL-2+"},
+    {"name":"apertium-lex-tools","version":"0.4.2-2build3","license":"GPL-3"},
+    {"name":"lttoolbox","version":"3.7.6-1build1","license":"GPL-2+"}
+  ],
+  "mapping": "direct",
+  "fallbackLanguage": null,
+  "translationPath": ["eng-spa"],
+  "translationLicense": "GPL-2",
+  "generatedAt": "2026-12-18",
+  "review": {
+    "status": "context-reviewed-with-corrections",
+    "reviewer": "Codex",
+    "nativeSpeakerReview": false,
+    "note": "All 67 short UI labels were checked against their source context; raw Apertium outputs were retained in the correction record."
+  },
   "corrections": [
     {
       "id": "home.browse_games",

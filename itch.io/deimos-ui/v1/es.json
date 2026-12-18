@@ -85,8 +85,7 @@
       {
         "name": "apertium-eng-spa",
         "version": "0.8.1-2",
-        "license": "GPL-2",
-        "distribution": "Ubuntu noble/universe amd64/all binary packages"
+        "license": "GPL-2"
       },
       {
         "name": "apertium",
@@ -104,17 +103,17 @@
         "license": "GPL-2+"
       }
     ],
+    "translationLicense": "GPL-2",
     "route": [
       "eng-spa"
     ],
-    "generatedAt": "2026-12-18",
     "sourceSha256": "1d05015b4df5ac2829b1d934d0a212e60fd75c5f3e1193500a13408ad4f6eb5b",
+    "generatedAt": "2026-12-18",
     "review": {
       "status": "context-reviewed-with-corrections",
       "reviewer": "Codex",
       "nativeSpeakerReview": false,
       "note": "All 67 short UI labels were checked against their source context; raw Apertium outputs were retained in the correction record."
-    },
-    "translationLicense": "GPL-2"
+    }
   }
 }
