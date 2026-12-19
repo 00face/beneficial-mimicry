@@ -1,0 +1,400 @@
+{
+  "language": "es",
+  "sourceSha256": "1d05015b4df5ac2829b1d934d0a212e60fd75c5f3e1193500a13408ad4f6eb5b",
+  "engine": {
+    "name": "Apertium",
+    "version": "3.9.4-1build1"
+  },
+  "pairPackage": {
+    "name": "apertium-eng-spa",
+    "version": "0.8.1-2",
+    "license": "GPL-2",
+    "distribution": "Ubuntu noble/universe amd64/all binary packages"
+  },
+  "packages": [
+    {"name":"apertium-eng-spa","version":"0.8.1-2","license":"GPL-2"},
+    {"name":"apertium","version":"3.9.4-1build1","license":"GPL-2+"},
+    {"name":"apertium-lex-tools","version":"0.4.2-2build3","license":"GPL-3"},
+    {"name":"lttoolbox","version":"3.7.6-1build1","license":"GPL-2+"}
+  ],
+  "mapping": "direct",
+  "fallbackLanguage": null,
+  "translationPath": ["eng-spa"],
+  "translationLicense": "GPL-2",
+  "generatedAt": "2026-12-18",
+  "review": {
+    "status": "context-reviewed-with-corrections",
+    "reviewer": "Codex",
+    "nativeSpeakerReview": false,
+    "note": "All 67 short UI labels were checked against their source context; raw Apertium outputs were retained in the correction record."
+  },
+  "corrections": [
+    {
+      "id": "home.browse_games",
+      "machineOutput": "Explora Mermeladas",
+      "corrected": "Explorar juegos",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "home.games",
+      "machineOutput": "de",
+      "corrected": "Juegos",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "home.game_jams",
+      "machineOutput": "Juego de Juegos de Juegos",
+      "corrected": "Jams de videojuegos",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "home.assets",
+      "machineOutput": "Herramientas",
+      "corrected": "Recursos",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "home.tools",
+      "machineOutput": "de Ventajas",
+      "corrected": "Herramientas",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "home.featured",
+      "machineOutput": "Constaron",
+      "corrected": "Destacados",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "home.new_and_popular",
+      "machineOutput": "Nuevos & Populares",
+      "corrected": "Nuevos y populares",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "home.recently_added",
+      "machineOutput": "Recientemente añadió",
+      "corrected": "Añadidos recientemente",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "home.community",
+      "machineOutput": "Vista",
+      "corrected": "Comunidad",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "home.view_all",
+      "machineOutput": "Comunitaria todos",
+      "corrected": "Ver todo",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "search.search",
+      "machineOutput": "Buscan",
+      "corrected": "Buscar",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "search.search_games",
+      "machineOutput": "Búsqueda de",
+      "corrected": "Buscar juegos",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "search.search_hint",
+      "machineOutput": "juegos de la Búsqueda por título, etiqueta, o Clase",
+      "corrected": "Buscar por título, etiqueta o creador",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "search.filter",
+      "machineOutput": "de",
+      "corrected": "Filtrar",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "search.sort_by",
+      "machineOutput": "Filtro del creador por",
+      "corrected": "Ordenar por",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "search.newest",
+      "machineOutput": "Copa",
+      "corrected": "Más recientes",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "search.top_rated",
+      "machineOutput": "más Nueva valoró",
+      "corrected": "Mejor valorados",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "search.clear_filters",
+      "machineOutput": "los filtros Claros",
+      "corrected": "Borrar filtros",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "search.load_more",
+      "machineOutput": "Cargan más",
+      "corrected": "Cargar más",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "project.download",
+      "machineOutput": "Descarga",
+      "corrected": "Descargar",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "project.download_now",
+      "machineOutput": "de Descarga juego",
+      "corrected": "Descargar ahora",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "project.run_game",
+      "machineOutput": "Corrido ahora",
+      "corrected": "Jugar",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "project.add_to_collection",
+      "machineOutput": "Añade a la colección",
+      "corrected": "Añadir a la colección",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "project.add_to_cart",
+      "machineOutput": "Añade al carro",
+      "corrected": "Añadir al carrito",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "project.buy_now",
+      "machineOutput": "Compra ahora",
+      "corrected": "Comprar ahora",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "project.more_information",
+      "machineOutput": "Más registros",
+      "corrected": "Más información",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "project.reviews",
+      "machineOutput": "de",
+      "corrected": "Reseñas",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "project.developer_logs",
+      "machineOutput": "Desarrollador de Reseñas de información",
+      "corrected": "Novedades del desarrollador",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "project.comments",
+      "machineOutput": "Comenta",
+      "corrected": "Comentarios",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "project.community_copies",
+      "machineOutput": "las copias Comunitarias",
+      "corrected": "Copias comunitarias",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "jam.join",
+      "machineOutput": "Unen la mermelada",
+      "corrected": "Unirse a la jam",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "jam.submit_project",
+      "machineOutput": "Entrega mermelada",
+      "corrected": "Enviar proyecto",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "jam.submissions",
+      "machineOutput": "de",
+      "corrected": "Participaciones",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "jam.view",
+      "machineOutput": "Vista de Sumisiones de proyecto",
+      "corrected": "Ver jam",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "jam.upcoming",
+      "machineOutput": "*Upcoming",
+      "corrected": "Próximas",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "jam.in_progress",
+      "machineOutput": "En el progreso",
+      "corrected": "En curso",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "jam.ended",
+      "machineOutput": "Acabó",
+      "corrected": "Finalizada",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "jam.submissions_closed",
+      "machineOutput": "las sumisiones cerraron",
+      "corrected": "Envíos cerrados",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "profile.follow",
+      "machineOutput": "Sigue",
+      "corrected": "Seguir",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "profile.following",
+      "machineOutput": "Seguir",
+      "corrected": "Siguiendo",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "profile.followers",
+      "machineOutput": "Mensajes",
+      "corrected": "Seguidores",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "profile.view_profile",
+      "machineOutput": "de perfil",
+      "corrected": "Ver perfil",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "profile.messages",
+      "machineOutput": "de Vista de Seguidores",
+      "corrected": "Mensajes",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "profile.all_projects",
+      "machineOutput": "Todos los  proyectos",
+      "corrected": "Todos los proyectos",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "profile.view_community",
+      "machineOutput": "Ven Biblioteca",
+      "corrected": "Ver comunidad",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "account.library",
+      "machineOutput": "comunitaria",
+      "corrected": "Biblioteca",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "account.downloads",
+      "machineOutput": "Descarga",
+      "corrected": "Descargas",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "account.my_profile",
+      "machineOutput": "Mi Registro",
+      "corrected": "Mi perfil",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "account.settings",
+      "machineOutput": "de",
+      "corrected": "Configuración",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "account.log_in",
+      "machineOutput": "Encuadres del perfil en",
+      "corrected": "Iniciar sesión",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "account.register",
+      "machineOutput": "Registro",
+      "corrected": "Registrarse",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "account.log_out",
+      "machineOutput": "de Registro fuera de",
+      "corrected": "Cerrar sesión",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "companion.suite_title",
+      "machineOutput": "*Marte *Suite",
+      "corrected": "Suite Marte",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "companion.marte_settings",
+      "machineOutput": "*Marte encuadres",
+      "corrected": "Configuración de Marte",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "companion.deimos_settings",
+      "machineOutput": "*Deimos encuadres de traducción",
+      "corrected": "Configuración de traducción de Deimos",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "companion.phobos_settings",
+      "machineOutput": "*Phobos encuadres",
+      "corrected": "Configuración de Phobos",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "companion.toggle_theme",
+      "machineOutput": "*Toggle *Phobos ligeros / oscuros",
+      "corrected": "Alternar tema claro u oscuro de Phobos",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "companion.open_settings",
+      "machineOutput": "Abiertos *Deimos encuadres de traducción",
+      "corrected": "Abrir configuración de Deimos",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "companion.translate_page",
+      "machineOutput": "Traducen esta página",
+      "corrected": "Traducir esta página",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "companion.restore_original",
+      "machineOutput": "Restaura original",
+      "corrected": "Restaurar original",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    },
+    {
+      "id": "companion.provider_hint",
+      "machineOutput": "Opcional local *loopback motor de traducción.",
+      "corrected": "Motor de traducción local opcional (loopback).",
+      "reason": "Apertium output mistranslated or misordered this short label in its UI context."
+    }
+  ],
+  "translationLicense": "GPL-2"
+}

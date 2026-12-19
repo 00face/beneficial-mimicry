@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "language": "es",
+  "sourceLanguage": "en",
+  "mapping": "direct",
+  "fallbackLanguage": null,
+  "translationPath": [
+    "eng-spa"
+  ],
+  "messages": {
+    "home.browse_games": "Explorar juegos",
+    "home.games": "Juegos",
+    "home.game_jams": "Jams de videojuegos",
+    "home.assets": "Recursos",
+    "home.tools": "Herramientas",
+    "home.featured": "Destacados",
+    "home.popular": "Populares",
+    "home.new_and_popular": "Nuevos y populares",
+    "home.recently_added": "Añadidos recientemente",
+    "home.collections": "Colecciones",
+    "home.community": "Comunidad",
+    "home.view_all": "Ver todo",
+    "search.search": "Buscar",
+    "search.search_games": "Buscar juegos",
+    "search.search_hint": "Buscar por título, etiqueta o creador",
+    "search.filter": "Filtrar",
+    "search.sort_by": "Ordenar por",
+    "search.newest": "Más recientes",
+    "search.top_rated": "Mejor valorados",
+    "search.clear_filters": "Borrar filtros",
+    "search.load_more": "Cargar más",
+    "project.download": "Descargar",
+    "project.download_now": "Descargar ahora",
+    "project.run_game": "Jugar",
+    "project.add_to_collection": "Añadir a la colección",
+    "project.add_to_cart": "Añadir al carrito",
+    "project.buy_now": "Comprar ahora",
+    "project.more_information": "Más información",
+    "project.reviews": "Reseñas",
+    "project.developer_logs": "Novedades del desarrollador",
+    "project.comments": "Comentarios",
+    "project.community_copies": "Copias comunitarias",
+    "jam.join": "Unirse a la jam",
+    "jam.submit_project": "Enviar proyecto",
+    "jam.submissions": "Participaciones",
+    "jam.view": "Ver jam",
+    "jam.upcoming": "Próximas",
+    "jam.in_progress": "En curso",
+    "jam.ended": "Finalizada",
+    "jam.submissions_closed": "Envíos cerrados",
+    "profile.follow": "Seguir",
+    "profile.following": "Siguiendo",
+    "profile.followers": "Seguidores",
+    "profile.view_profile": "Ver perfil",
+    "profile.messages": "Mensajes",
+    "profile.my_collections": "Mis colecciones",
+    "profile.all_projects": "Todos los proyectos",
+    "profile.view_community": "Ver comunidad",
+    "account.library": "Biblioteca",
+    "account.my_library": "Mi biblioteca",
+    "account.downloads": "Descargas",
+    "account.my_purchases": "Mis compras",
+    "account.my_profile": "Mi perfil",
+    "account.settings": "Configuración",
+    "account.log_in": "Iniciar sesión",
+    "account.register": "Registrarse",
+    "account.log_out": "Cerrar sesión",
+    "account.notifications": "Notificaciones",
+    "companion.suite_title": "Suite Marte",
+    "companion.marte_settings": "Configuración de Marte",
+    "companion.deimos_settings": "Configuración de traducción de Deimos",
+    "companion.phobos_settings": "Configuración de Phobos",
+    "companion.toggle_theme": "Alternar tema claro u oscuro de Phobos",
+    "companion.open_settings": "Abrir configuración de Deimos",
+    "companion.translate_page": "Traducir esta página",
+    "companion.restore_original": "Restaurar original",
+    "companion.provider_hint": "Motor de traducción local opcional (loopback)."
+  },
+  "provenance": {
+    "engine": {
+      "name": "Apertium",
+      "version": "3.9.4-1build1"
+    },
+    "packages": [
+      {
+        "name": "apertium-eng-spa",
+        "version": "0.8.1-2",
+        "license": "GPL-2"
+      },
+      {
+        "name": "apertium",
+        "version": "3.9.4-1build1",
+        "license": "GPL-2+"
+      },
+      {
+        "name": "apertium-lex-tools",
+        "version": "0.4.2-2build3",
+        "license": "GPL-3"
+      },
+      {
+        "name": "lttoolbox",
+        "version": "3.7.6-1build1",
+        "license": "GPL-2+"
+      }
+    ],
+    "translationLicense": "GPL-2",
+    "route": [
+      "eng-spa"
+    ],
+    "sourceSha256": "1d05015b4df5ac2829b1d934d0a212e60fd75c5f3e1193500a13408ad4f6eb5b",
+    "generatedAt": "2026-12-18",
+    "review": {
+      "status": "context-reviewed-with-corrections",
+      "reviewer": "Codex",
+      "nativeSpeakerReview": false,
+      "note": "All 67 short UI labels were checked against their source context; raw Apertium outputs were retained in the correction record."
+    }
+  }
+}
