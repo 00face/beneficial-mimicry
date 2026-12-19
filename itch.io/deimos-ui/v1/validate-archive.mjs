@@ -50,12 +50,19 @@ try {
         check(ids.length === 67 && sourceIds.every(id => typeof data.messages?.[id] === 'string' && data.messages[id].trim()), `${filename} must contain all 67 non-empty source IDs`);
         check(sourceIds.some(id => data.messages?.[id] !== sourceData.messages[id]), `${filename} is an English fallback`);
         const p = data.provenance;
-        check(Boolean(p?.engine?.name && p.engine.version), `${filename} lacks engine/version provenance`);
-        check(Array.isArray(p?.packages) && p.packages.length > 0 && p.packages.every(pkg => pkg.name && pkg.version && pkg.license), `${filename} lacks package license provenance`);
-        check(Boolean(p?.translationLicense), `${filename} lacks output license provenance`);
-        check(Array.isArray(p?.route) && p.route.length > 0, `${filename} lacks route provenance`);
+        const codexGenerated = p?.generator === 'Codex';
+        if (codexGenerated) {
+            check(!p.engine && !p.packages && !p.translationLicense, `${filename} must not invent engine, package, or license metadata for Codex output`);
+            check(Boolean(p.review?.status && p.review?.disposition && p.review.nativeSpeakerReview === false), `${filename} lacks honest Codex review provenance`);
+        } else {
+            check(Boolean(p?.engine?.name && p.engine.version), `${filename} lacks engine/version provenance`);
+            check(Array.isArray(p?.packages) && p.packages.length > 0 && p.packages.every(pkg => pkg.name && pkg.version && pkg.license), `${filename} lacks package license provenance`);
+            check(Boolean(p?.translationLicense), `${filename} lacks output license provenance`);
+            check(Array.isArray(p?.route) && p.route.length > 0, `${filename} lacks route provenance`);
+            check(Boolean(p?.review?.status) && typeof p.review.nativeSpeakerReview === 'boolean', `${filename} lacks an honest review disposition`);
+        }
+        check(Array.isArray(p?.route) && JSON.stringify(p.route) === JSON.stringify(language.translationPath), `${filename} provenance route differs from the catalog`);
         check(p?.sourceSha256 === canonicalSourceHash, `${filename} was generated from a different source dictionary`);
-        check(Boolean(p?.review?.status) && typeof p.review.nativeSpeakerReview === 'boolean', `${filename} lacks an honest review disposition`);
     }
 
     const missing = catalog.filter(language => !present.has(language.tag));
