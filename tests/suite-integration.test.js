@@ -120,7 +120,8 @@ test('Phobos retains three calendar modes and adds jam-feed content within the c
 });
 
 test('Marte reports absent companions and preserves native account-menu contents', () => {
-    assert.match(marte, /if \(!installed\(\)\) \{ status\.textContent = id \+ ' is not installed on this page\.'/);
+    assert.match(marte, /Deimos translation settings are unavailable because Deimos is not installed on this page\./);
+    assert.match(marte, /if \(!installed\(\)\)/);
     assert.match(marte, /accountMenu\.append\(menu\)/);
     assert.doesNotMatch(marte, /accountMenu\.replaceChildren/);
     assert.match(marte, /interfaceVersion: 1/);
