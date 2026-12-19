@@ -169,7 +169,28 @@
     ];
     const LANGUAGE_BY_TAG = new Map(LANGUAGE_CATALOG.map(language => [language.tag, language]));
     const UNAVAILABLE_FIXED_COPY_TAGS = new Set(['nqo', 'ff', 'tzm', 'za', 'kr', 'fuv', 'mnp']);
-    const TARGET_LANGUAGE_OPTIONS = LANGUAGE_CATALOG.map(({tag, name}) => [tag, name, UNAVAILABLE_FIXED_COPY_TAGS.has(tag)]);
+    function detectSystemLanguageTag(skipUnavailable = false) {
+        const preferences = typeof navigator === 'object' && navigator
+            ? [...(Array.isArray(navigator.languages) ? navigator.languages : []), navigator.language]
+            : [];
+        for (const preference of preferences) {
+            const normalized = String(preference || '').trim().replace(/_/g, '-').toLowerCase();
+            if (!normalized) continue;
+            const exact = LANGUAGE_BY_TAG.get(normalized);
+            if (exact && (!skipUnavailable || !UNAVAILABLE_FIXED_COPY_TAGS.has(exact.tag))) return exact.tag;
+            const primary = normalized.split('-')[0];
+            const direct = LANGUAGE_BY_TAG.get(primary);
+            if (direct && (!skipUnavailable || !UNAVAILABLE_FIXED_COPY_TAGS.has(direct.tag))) return direct.tag;
+            const engineMatch = LANGUAGE_CATALOG.find(language => language.engineCode.toLowerCase() === primary);
+            if (engineMatch && (!skipUnavailable || !UNAVAILABLE_FIXED_COPY_TAGS.has(engineMatch.tag))) return engineMatch.tag;
+        }
+        return 'en';
+    }
+    const SYSTEM_LANGUAGE_TAG = detectSystemLanguageTag();
+    const SYSTEM_DEFAULT_TARGET_LANGUAGE = detectSystemLanguageTag(true);
+    const TARGET_LANGUAGE_OPTIONS = LANGUAGE_CATALOG
+        .map(({tag, name}) => [tag, name, UNAVAILABLE_FIXED_COPY_TAGS.has(tag), tag === SYSTEM_LANGUAGE_TAG])
+        .sort((left, right) => Number(right[3]) - Number(left[3]));
     const UI_BUNDLES = {
         en: {
             suiteTitle: 'Marte Suite', marteSettings: 'Marte settings', deimosSettings: 'Deimos translation settings', phobosSettings: 'Phobos settings', toggleTheme: 'Toggle Phobos light / dark',
@@ -222,7 +243,7 @@
         }
     };
 
-    const MACHINE_UI_DATA_REVISION = '__BENEFICIAL_MIMICRY_COMMIT__';
+    const MACHINE_UI_DATA_REVISION = '67594574dd14f8dbb8f801e3f766c9eb428254fe2c154333b65e51c07e9a2b46';
     const MACHINE_UI_DATA_BASE = 'https://raw.githubusercontent.com/00face/beneficial-mimicry/' + MACHINE_UI_DATA_REVISION + '/itch.io/deimos-ui/v1/';
     let MACHINE_UI_DICTIONARIES = {};
     const MACHINE_UI_SOURCE_INDEX = new Map();
@@ -314,6 +335,9 @@
         const language = LANGUAGE_BY_TAG.get(String(locale || 'en').toLowerCase().split('-')[0]);
         const name = language?.name || locale;
         if (entry?.mapping === 'unsupported') {
+            if (entry.provenance?.generator === 'Codex') {
+                return 'Fixed interface labels for ' + name + ' use a Codex-generated draft; no quality-approved Apertium path is available.';
+            }
             return 'Fixed interface labels remain in English for ' + name + '; no quality-approved Apertium path is available.';
         }
         if (entry?.mapping === 'related-language fallback') {
@@ -588,7 +612,7 @@
 
     function sanitizePrefs(raw) {
         const src = raw && typeof raw === 'object' ? raw : {};
-        const locale = String(src.targetLang || src.locale || 'en').slice(0, 12);
+        const locale = String(src.targetLang || src.locale || SYSTEM_DEFAULT_TARGET_LANGUAGE).slice(0, 12);
         const targetLang = locale;
         const direction = 'auto';
         const provider = VALID_PROVIDERS.has(src.provider) ? src.provider : 'libretranslate';
@@ -658,13 +682,16 @@
         const knownTarget = TARGET_LANGUAGE_OPTIONS.some(([code]) => code === prefs.targetLang.toLowerCase());
         headerTargetSelect = el('select', {'aria-label': 'Translate page into', title: 'Translate page into'},
             ...(!knownTarget ? [el('option', {value: prefs.targetLang, textContent: prefs.targetLang + ' (custom)'})] : []),
-            ...TARGET_LANGUAGE_OPTIONS.map(([code, label, unavailable]) => el('option', {
-                value: code,
-                textContent: unavailable ? `${strikeThroughLabel(label)} — unavailable` : label,
-                'aria-label': unavailable ? `${label} — unavailable` : undefined,
-                disabled: unavailable,
-                style: unavailable ? {color: '#888', textDecoration: 'line-through'} : undefined
-            }))
+            ...TARGET_LANGUAGE_OPTIONS.map(([code, label, unavailable, isSystemLanguage]) => {
+                const optionLabel = label + (isSystemLanguage ? ' (System language)' : '');
+                return el('option', {
+                    value: code,
+                    textContent: unavailable ? `${strikeThroughLabel(optionLabel)} — unavailable` : optionLabel,
+                    'aria-label': unavailable ? `${optionLabel} — unavailable` : optionLabel,
+                    disabled: unavailable,
+                    style: unavailable ? {color: '#888', textDecoration: 'line-through'} : undefined
+                });
+            })
         );
         headerTargetSelect.value = prefs.targetLang;
         headerTranslationStatus = el('span', {
@@ -999,7 +1026,7 @@
             const raw = await gmGet(PREFS_KEY, null);
             prefs = sanitizePrefs(typeof raw === 'string' ? JSON.parse(raw) : raw);
         } catch (_e) {
-            prefs = {...DEFAULT_PREFS};
+            prefs = sanitizePrefs(null);
         }
         try {
             await loadMachineUiDictionaries();
