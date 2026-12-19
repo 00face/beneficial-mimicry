@@ -29,6 +29,49 @@ test('suite labels use stable Deimos keys and Phobos reports a missing Deimos in
     assert.match(phobos, /deimos:suite-open-settings/);
 });
 
+test('Deimos pins the published archive and prioritizes the browser language', () => {
+    assert.match(deimos, /const MACHINE_UI_DATA_REVISION = '[a-f0-9]{64}'/);
+    assert.match(deimos, /navigator\.languages/);
+    assert.match(deimos, /const SYSTEM_LANGUAGE_TAG = detectSystemLanguageTag\(\)/);
+    assert.match(deimos, /const SYSTEM_DEFAULT_TARGET_LANGUAGE = detectSystemLanguageTag\(true\)/);
+    assert.match(deimos, /tag === SYSTEM_LANGUAGE_TAG/);
+    assert.match(deimos, /src\.locale \|\| SYSTEM_DEFAULT_TARGET_LANGUAGE/);
+    assert.match(deimos, /entry\.provenance\?\.generator === 'Codex'/);
+    assert.match(deimos, /use a Codex-generated draft/);
+    const catalogMatch = deimos.match(/const LANGUAGE_CATALOG = (\[[\s\S]*?\n    \]);/);
+    assert.ok(catalogMatch, 'language catalog is embedded');
+    const catalog = JSON.parse(catalogMatch[1].replace(/,\s*\]$/, ']'));
+    const detection = deimos.match(/function detectSystemLanguageTag\([^)]*\) \{[\s\S]*?\n    \}/);
+    assert.ok(detection, 'browser language resolver is defined');
+    const resolve = (languages, language) => new Function('navigator', 'LANGUAGE_BY_TAG', 'LANGUAGE_CATALOG', 'UNAVAILABLE_FIXED_COPY_TAGS',
+        `${detection[0]}\nreturn detectSystemLanguageTag();`)(
+        {languages, language}, new Map(catalog.map(item => [item.tag, item])), catalog,
+        new Set(['nqo', 'ff', 'tzm', 'za', 'kr', 'fuv', 'mnp'])
+    );
+    assert.equal(resolve(['hi-IN', 'en-US'], 'en-US'), 'hi');
+    assert.equal(resolve(['fr-CA', 'en-US'], 'en-US'), 'fr');
+    const unsupportedResolver = new Function('navigator', 'LANGUAGE_BY_TAG', 'LANGUAGE_CATALOG', 'UNAVAILABLE_FIXED_COPY_TAGS',
+        `${detection[0]}\nreturn detectSystemLanguageTag(true);`);
+    assert.equal(unsupportedResolver({languages: ['ff-FR', 'en-US'], language: 'en-US'},
+        new Map(catalog.map(item => [item.tag, item])), catalog,
+        new Set(['nqo', 'ff', 'tzm', 'za', 'kr', 'fuv', 'mnp'])), 'en');
+});
+
+test('Phobos tickers stay fixed and reserve space while Marte controls stay aligned', () => {
+    assert.match(phobos, /#phobos-top-jams-rss,#phobos-bottom-rss-ticker\{position:fixed/);
+    assert.match(phobos, /phobos-top-jams-space/);
+    assert.match(phobos, /phobos-bottom-rss-space/);
+    assert.match(phobos, /--phobos-feed-ticker-reserve/);
+    assert.match(marte, /#marte-heart \{[\s\S]*?var\(--phobos-feed-ticker-reserve, 0px\)/);
+    assert.match(phobos, /const idealLeft = rect\.left - \(rowWidth \+ 10\)/);
+});
+
+test('Phobos light and dark themes use palettes instead of inverted page colors', () => {
+    assert.match(phobos, /data-phobos-theme="phobos-dark"\].*--ph-bg:#111318/);
+    assert.match(phobos, /data-phobos-theme="phobos-light"\].*--ph-bg:#f3f4f7/);
+    assert.doesNotMatch(phobos, /filter\s*:\s*[^;}]*\binvert\s*\(/i);
+});
+
 test('Deimos handles bounded page text and keeps translation loopback-only', () => {
     assert.match(deimos, /document\.createTreeWalker\(root, NodeFilter\.SHOW_TEXT/);
     assert.doesNotMatch(deimos, /nodes\.length < 80/);
@@ -80,7 +123,7 @@ test('Deimos defines a complete catalog and canonical fixed-copy English source'
     assert.equal(new Set(sourceIds).size, sourceIds.length);
     assert.ok(source.messages.every(message => message.category && message.text.trim()));
     assert.match(deimos, /@connect\s+raw\.githubusercontent\.com/);
-    assert.match(deimos, /const MACHINE_UI_DATA_REVISION = '__BENEFICIAL_MIMICRY_COMMIT__'/);
+    assert.match(deimos, /const MACHINE_UI_DATA_REVISION = '[a-f0-9]{64}'/);
     assert.match(deimos, /fetchMachineUiDictionary\(locale \+ '\.json'\)/);
     assert.match(deimos, /Interface dictionaries are restricted to the pinned public archive/);
     assert.match(deimos, /Interface dictionary request redirected outside the pinned archive/);
@@ -114,8 +157,8 @@ test('Phobos retains three calendar modes and adds jam-feed content within the c
     assert.match(phobos, /saveUiPrefs\(\{\.\.\.currentPrefs, theme:/);
     assert.match(phobos, /#phobos-top-jams-rss\{top:0\}/);
     assert.match(phobos, /#phobos-bottom-rss-ticker\{bottom:0\}/);
-    assert.match(phobos, /#phobos-top-jams-rss,#phobos-bottom-rss-ticker\{position:sticky/);
-    assert.match(phobos, /const tickerClearance = currentPrefs\.showFeedTicker \? 32 : 0/);
+    assert.match(phobos, /#phobos-top-jams-rss,#phobos-bottom-rss-ticker\{position:fixed/);
+    assert.match(phobos, /var\(--phobos-feed-ticker-reserve, 0px\)/);
     assert.match(phobos, /launcherRect\.bottom > tickerTop - 8/);
 });
 

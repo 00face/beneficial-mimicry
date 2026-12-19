@@ -110,6 +110,8 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
     let idlePrefetchScheduled = false;
     let feedTickerCache = {scope: '', items: [], fetchedAt: 0};
     let jamRibbonCache = {items: null, fetchedAt: 0};
+    let tickerSpaceObserver = null;
+    let tickerSpaceState = {top: null, bottom: null};
 
     function logPhobos(message) {
         if (typeof console === 'object' && console && typeof console.info === 'function') {
@@ -465,9 +467,10 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
             '.phobos-section-progress{width:100%;height:2px;margin:0 0 8px;background:rgba(255,255,255,0.12);border-radius:2px;overflow:hidden;pointer-events:none;opacity:1;transition:opacity .25s ease}',
             '.phobos-section-progress.done{opacity:0}',
             /* Top Running-Jams RSS Strip & Bottom Configurable RSS Ticker */
-            '#phobos-top-jams-rss,#phobos-bottom-rss-ticker{position:sticky;width:100%;min-height:26px;display:flex;align-items:center;gap:8px;padding:3px 10px;background:var(--ph-panel,#1b1e26);color:var(--ph-fg,#f2f3f7);border-block:1px solid var(--ph-line,#383e4c);font-family:var(--ph-badge-font,system-ui,sans-serif);font-size:11.5px;overflow:hidden;box-sizing:border-box;z-index:1000}',
+            '#phobos-top-jams-rss,#phobos-bottom-rss-ticker{position:fixed;inset-inline:0;width:100%;min-height:26px;display:flex;align-items:center;gap:8px;padding:3px 10px;background:var(--ph-panel,#1b1e26);color:var(--ph-fg,#f2f3f7);border-block:1px solid var(--ph-line,#383e4c);font-family:var(--ph-badge-font,system-ui,sans-serif);font-size:11.5px;overflow:hidden;box-sizing:border-box;z-index:2147483640}',
             '#phobos-top-jams-rss{top:0}',
             '#phobos-bottom-rss-ticker{bottom:0}',
+            '#phobos-top-jams-space,#phobos-bottom-rss-space{display:block;width:100%;height:0;min-height:0;flex:0 0 auto;pointer-events:none}',
             '#phobos-bottom-rss-ticker{padding-right:112px}',
             '#phobos-top-jams-rss[hidden],#phobos-bottom-rss-ticker[hidden]{display:none}',
             '.phobos-ticker-tag{flex:0 0 auto;padding:1px 7px;border-radius:999px;background:var(--ph-accent,#e45a72);color:#fff;font-weight:700;font-size:10.5px}',
@@ -1612,6 +1615,31 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
         }
     }
 
+    function syncTickerReservedSpace() {
+        const root = document.documentElement;
+        let changed = false;
+        const spaceFor = (barId, spaceId, edge) => {
+            const bar = document.getElementById(barId);
+            const space = document.getElementById(spaceId);
+            if (!bar || !space) return 0;
+            const hidden = bar.hasAttribute('hidden');
+            const height = hidden ? 0 : Math.ceil(bar.getBoundingClientRect?.().height || 32);
+            const cssHeight = String(height) + 'px';
+            if (space.style.height !== cssHeight) space.style.height = cssHeight;
+            if (tickerSpaceState[edge] !== height) {
+                tickerSpaceState[edge] = height;
+                changed = true;
+            }
+            return height;
+        };
+        spaceFor('phobos-top-jams-rss', 'phobos-top-jams-space', 'top');
+        const bottomHeight = spaceFor('phobos-bottom-rss-ticker', 'phobos-bottom-rss-space', 'bottom');
+        if (root?.style?.setProperty) root.style.setProperty('--phobos-feed-ticker-reserve', String(bottomHeight) + 'px');
+        if (changed && typeof document.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+            document.dispatchEvent(new CustomEvent('phobos:ticker-layout-changed'));
+        }
+    }
+
     async function installTickers() {
         if (!document.body || typeof document.createElement !== 'function') return;
         document.body.classList.toggle('phobos-tickers-active', Boolean(currentPrefs.showJamTicker || currentPrefs.showFeedTicker));
@@ -1626,10 +1654,10 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
                 topTrack,
                 topHide
             );
-            const siteHeader = document.querySelector('.header_widget, header, .primary_header');
-            if (siteHeader?.parentNode) siteHeader.insertAdjacentElement('afterend', topBar);
-            else document.body.prepend(topBar);
         }
+        let topSpace = document.getElementById('phobos-top-jams-space');
+        if (!topSpace) topSpace = el('div', {id: 'phobos-top-jams-space', 'aria-hidden': 'true'});
+        document.body.prepend(topBar, topSpace);
         topBar.toggleAttribute('hidden', !currentPrefs.showJamTicker);
 
         let bottomBar = document.getElementById('phobos-bottom-rss-ticker');
@@ -1666,11 +1694,17 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
                 pauseBtn,
                 bottomHide
             );
-            const footer = document.querySelector('footer, .footer');
-            if (footer?.parentNode) footer.parentNode.insertBefore(bottomBar, footer);
-            else document.body.append(bottomBar);
         }
+        let bottomSpace = document.getElementById('phobos-bottom-rss-space');
+        if (!bottomSpace) bottomSpace = el('div', {id: 'phobos-bottom-rss-space', 'aria-hidden': 'true'});
+        document.body.append(bottomSpace, bottomBar);
         bottomBar.toggleAttribute('hidden', !currentPrefs.showFeedTicker);
+        syncTickerReservedSpace();
+        if (typeof ResizeObserver === 'function') {
+            if (!tickerSpaceObserver) tickerSpaceObserver = new ResizeObserver(syncTickerReservedSpace);
+            tickerSpaceObserver.observe(topBar);
+            tickerSpaceObserver.observe(bottomBar);
+        }
 
         const now = Date.now();
         if (now - jamRibbonCache.fetchedAt > 300000) {
@@ -1851,6 +1885,7 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
         document.body?.classList.toggle('phobos-tickers-active', Boolean(prefs.showJamTicker || prefs.showFeedTicker));
         document.getElementById('phobos-top-jams-rss')?.toggleAttribute('hidden', !prefs.showJamTicker);
         document.getElementById('phobos-bottom-rss-ticker')?.toggleAttribute('hidden', !prefs.showFeedTicker);
+        syncTickerReservedSpace();
         document.querySelectorAll('.phobos-ticker-track').forEach(track => track._phobosMeasureTicker?.());
         if (root.style && typeof root.style.setProperty === 'function') {
             root.style.setProperty('--ph-scale', String((prefs.textScale || 100) / 100));
@@ -2459,12 +2494,13 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
             host.style.height = String(size) + 'px';
             if (marteButton && marteButton.isConnected) {
                 const rect = marteButton.getBoundingClientRect();
-                if ((window.innerWidth || 1024) < 320) {
-                    host.style.left = String(Math.max(8, rect.left)) + 'px';
-                    host.style.top = String(Math.max(32, rect.top - size - 8)) + 'px';
-                } else {
-                    host.style.left = String(Math.max(8, rect.left - (rowWidth + 10))) + 'px';
+                const idealLeft = rect.left - (rowWidth + 10);
+                if (idealLeft >= 8) {
+                    host.style.left = String(idealLeft) + 'px';
                     host.style.top = String(Math.max(32, rect.top + (rect.height - size) / 2)) + 'px';
+                } else {
+                    host.style.left = String(Math.max(8, Math.min(rect.right - rowWidth, (window.innerWidth || 1024) - rowWidth - 8))) + 'px';
+                    host.style.top = String(Math.max(32, rect.top - size - 8)) + 'px';
                 }
                 host.style.right = 'auto';
                 host.style.bottom = 'auto';
@@ -2473,11 +2509,10 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
                 host.style.left = 'auto';
                 host.style.top = 'auto';
                 host.style.right = 'max(' + inset + ', env(safe-area-inset-right))';
-                const tickerClearance = currentPrefs.showFeedTicker ? 32 : 0;
-                host.style.bottom = 'calc(max(' + String(bottomOffset) + 'px, env(safe-area-inset-bottom) + ' + String(bottomOffset) + 'px) + ' + String(tickerClearance) + 'px)';
+                host.style.bottom = 'calc(max(' + String(bottomOffset) + 'px, env(safe-area-inset-bottom) + ' + String(bottomOffset) + 'px) + var(--phobos-feed-ticker-reserve, 0px))';
             }
             const feedTicker = document.getElementById('phobos-bottom-rss-ticker');
-            if (currentPrefs.showFeedTicker && feedTicker && !feedTicker.hidden) {
+            if (!marteButton?.isConnected && currentPrefs.showFeedTicker && feedTicker && !feedTicker.hidden) {
                 const launcherRect = host.getBoundingClientRect();
                 const tickerTop = feedTicker.getBoundingClientRect().top;
                 if (launcherRect.bottom > tickerTop - 8) {
@@ -2508,6 +2543,7 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
         };
         place();
         window.addEventListener('resize', scheduleWork, {passive: true});
+        document.addEventListener('phobos:ticker-layout-changed', scheduleWork);
         if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleWork, {passive: true});
         const observer = new MutationObserver(records => {
             let needsPlace = false;
@@ -3884,7 +3920,9 @@ class IoUserscriptTests(unittest.TestCase):
         self.assertIn("// @author       Armando Cornaglia", self.source)
         self.assertIn("// @license      MIT", self.source)
         self.assertIn("// @icon         https://itch.io/favicon.ico", self.source)
-        self.assertIn("textContent: '🌘'", self.source)
+        self.assertIn("const makeMoon = (tone, shadow) =>", self.source)
+        self.assertIn("className: 'deimos'", self.source)
+        self.assertIn("const idealLeft = rect.left - (rowWidth + 10)", self.source)
         self.assertIn("getElementById('marte-heart')", self.source)
 
 
@@ -4011,6 +4049,12 @@ function runDiagnostics() {
             removeAttribute(name) { delete this.attributes[name]; },
             getAttribute(name) { return this.attributes[name] ?? null; },
             hasAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attributes, name); },
+            toggleAttribute(name, force) {
+                const enabled = force === undefined ? !this.hasAttribute(name) : Boolean(force);
+                if (enabled) this.setAttribute(name, '');
+                else this.removeAttribute(name);
+                return enabled;
+            },
             addEventListener() {},
             append(...children) { this.children.push(...children); },
             prepend(...children) { this.children.unshift(...children); },
@@ -4037,8 +4081,10 @@ function runDiagnostics() {
                 querySelector: () => null,
                 querySelectorAll: () => [],
                 addEventListener() {},
+                dispatchEvent() {},
                 documentElement: {
                     style: {setProperty() {}},
+                    dataset: {},
                     setAttribute() {},
                     append(...elements) { launcherHosts.push(...elements); }
                 },
@@ -4047,6 +4093,9 @@ function runDiagnostics() {
             window: {innerWidth: 1280, innerHeight: 800, addEventListener() {}, requestAnimationFrame: callback => callback(), setTimeout() {}, visualViewport: null},
             MutationObserver: FakeMutationObserver,
             IntersectionObserver: FakeIntersectionObserver,
+            CustomEvent: class FakeCustomEvent {
+                constructor(type, options = {}) { this.type = type; this.detail = options.detail; }
+            },
             console: {info() {}}
         }, {timeout: 1500});
         userscriptSyntaxPassed = [
