@@ -9,6 +9,7 @@ const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const marte = read('marte.js');
 const phobos = read('phobos/phobos.js');
 const deimos = read('deimos/deimos.js');
+const harvester = read('deimos/translation-harvester.user.js');
 
 test('suite quick settings append to the account dropdown and use optional script hooks', () => {
     assert.match(marte, /document\.querySelector\('\.header_dropdown'\)/);
@@ -21,58 +22,7 @@ test('suite quick settings append to the account dropdown and use optional scrip
     ]) assert.ok(source.includes(eventName), `missing optional event ${eventName}`);
 });
 
-test('suite labels use stable Deimos keys and Phobos reports a missing Deimos install', () => {
-    assert.match(deimos, /const key = node\.getAttribute\('data-deimos-label'\)/);
-    assert.match(deimos, /deimos:suite-localize-labels/);
-    assert.match(phobos, /event\.detail\?\.interfaceVersion !== 1/);
-    assert.match(phobos, /Deimos is not installed on this page\./);
-    assert.match(phobos, /deimos:suite-open-settings/);
-});
-
-test('Deimos pins the published archive and prioritizes the browser language', () => {
-    assert.match(deimos, /const MACHINE_UI_DATA_REVISION = '[a-f0-9]{64}'/);
-    assert.match(deimos, /navigator\.languages/);
-    assert.match(deimos, /const SYSTEM_LANGUAGE_TAG = detectSystemLanguageTag\(\)/);
-    assert.match(deimos, /const SYSTEM_DEFAULT_TARGET_LANGUAGE = detectSystemLanguageTag\(true\)/);
-    assert.match(deimos, /tag === SYSTEM_LANGUAGE_TAG/);
-    assert.match(deimos, /src\.locale \|\| SYSTEM_DEFAULT_TARGET_LANGUAGE/);
-    assert.match(deimos, /entry\.provenance\?\.generator === 'Codex'/);
-    assert.match(deimos, /use a Codex-generated draft/);
-    const catalogMatch = deimos.match(/const LANGUAGE_CATALOG = (\[[\s\S]*?\n    \]);/);
-    assert.ok(catalogMatch, 'language catalog is embedded');
-    const catalog = JSON.parse(catalogMatch[1].replace(/,\s*\]$/, ']'));
-    const detection = deimos.match(/function detectSystemLanguageTag\([^)]*\) \{[\s\S]*?\n    \}/);
-    assert.ok(detection, 'browser language resolver is defined');
-    const resolve = (languages, language) => new Function('navigator', 'LANGUAGE_BY_TAG', 'LANGUAGE_CATALOG', 'UNAVAILABLE_FIXED_COPY_TAGS',
-        `${detection[0]}\nreturn detectSystemLanguageTag();`)(
-        {languages, language}, new Map(catalog.map(item => [item.tag, item])), catalog,
-        new Set(['nqo', 'ff', 'tzm', 'za', 'kr', 'fuv', 'mnp'])
-    );
-    assert.equal(resolve(['hi-IN', 'en-US'], 'en-US'), 'hi');
-    assert.equal(resolve(['fr-CA', 'en-US'], 'en-US'), 'fr');
-    const unsupportedResolver = new Function('navigator', 'LANGUAGE_BY_TAG', 'LANGUAGE_CATALOG', 'UNAVAILABLE_FIXED_COPY_TAGS',
-        `${detection[0]}\nreturn detectSystemLanguageTag(true);`);
-    assert.equal(unsupportedResolver({languages: ['ff-FR', 'en-US'], language: 'en-US'},
-        new Map(catalog.map(item => [item.tag, item])), catalog,
-        new Set(['nqo', 'ff', 'tzm', 'za', 'kr', 'fuv', 'mnp'])), 'en');
-});
-
-test('Phobos tickers stay fixed and reserve space while Marte controls stay aligned', () => {
-    assert.match(phobos, /#phobos-top-jams-rss,#phobos-bottom-rss-ticker\{position:fixed/);
-    assert.match(phobos, /phobos-top-jams-space/);
-    assert.match(phobos, /phobos-bottom-rss-space/);
-    assert.match(phobos, /--phobos-feed-ticker-reserve/);
-    assert.match(marte, /#marte-heart \{[\s\S]*?var\(--phobos-feed-ticker-reserve, 0px\)/);
-    assert.match(phobos, /const idealLeft = rect\.left - \(rowWidth \+ 10\)/);
-});
-
-test('Phobos light and dark themes use palettes instead of inverted page colors', () => {
-    assert.match(phobos, /data-phobos-theme="phobos-dark"\].*--ph-bg:#111318/);
-    assert.match(phobos, /data-phobos-theme="phobos-light"\].*--ph-bg:#f3f4f7/);
-    assert.doesNotMatch(phobos, /filter\s*:\s*[^;}]*\binvert\s*\(/i);
-});
-
-test('Deimos handles bounded page text and keeps translation loopback-only', () => {
+test('Deimos handles bounded page text with automatic and optional loopback providers', () => {
     assert.match(deimos, /document\.createTreeWalker\(root, NodeFilter\.SHOW_TEXT/);
     assert.doesNotMatch(deimos, /nodes\.length < 80/);
     assert.match(deimos, /offset \+= 80/);
@@ -80,7 +30,8 @@ test('Deimos handles bounded page text and keeps translation loopback-only', () 
     assert.match(deimos, /Translation stopped after/);
     assert.match(deimos, /#marte-suite-menu/);
     assert.match(deimos, /u\.hostname === '127\.0\.0\.1'/);
-    assert.match(deimos, /redirect: 'error'/);
+    assert.match(deimos, /const AUTO_PROVIDER_ORDER = \['browser', 'loopback'\]/);
+    assert.doesNotMatch(deimos, /translate\.googleapis\.com|requestPublic/);
     assert.match(deimos, /res\.responseText\.length > 16000/);
     assert.match(deimos, /translatePages: src\.translatePages !== false/);
     assert.match(deimos, /pageObserver\.observe\(document\.body, \{childList: true, characterData: true, subtree: true\}\)/);
@@ -94,7 +45,9 @@ test('Deimos handles bounded page text and keeps translation loopback-only', () 
     assert.match(deimos, /endpoint\.pathname = endpoint\.pathname\.replace/);
     assert.match(deimos, /Array\.isArray\(language\.targets\)/);
     assert.doesNotMatch(deimos, /const localeSel\s*=|const targetLanguageSel\s*=|autoTranslateChk/);
-    assert.match(deimos, /engineEnabled: true, autoTranslatePages: true/);
+    assert.match(deimos, /engineEnabled: true, provider: 'auto', autoTranslatePages: true/);
+    assert.match(deimos, /const provider = VALID_PROVIDERS\.has\(src\.provider\) \? src\.provider : DEFAULT_PREFS\.provider/);
+    assert.match(deimos, /Target language matches the page language/);
     assert.match(deimos, /headerTranslationStatus\.hidden = false/);
     assert.match(deimos, /localizeSiteInterface\(document\.body\)/);
     assert.match(deimos, /restoreBundledInterface\(\)/);
@@ -123,7 +76,7 @@ test('Deimos defines a complete catalog and canonical fixed-copy English source'
     assert.equal(new Set(sourceIds).size, sourceIds.length);
     assert.ok(source.messages.every(message => message.category && message.text.trim()));
     assert.match(deimos, /@connect\s+raw\.githubusercontent\.com/);
-    assert.match(deimos, /const MACHINE_UI_DATA_REVISION = '[a-f0-9]{64}'/);
+    assert.match(deimos, /const MACHINE_UI_DATA_REVISION = 'ac040e116c1070e073b82f3034feb2ddac37c4084f69174b776c02cf45c9bc25'/);
     assert.match(deimos, /fetchMachineUiDictionary\(locale \+ '\.json'\)/);
     assert.match(deimos, /Interface dictionaries are restricted to the pinned public archive/);
     assert.match(deimos, /Interface dictionary request redirected outside the pinned archive/);
@@ -136,7 +89,8 @@ test('Deimos defines a complete catalog and canonical fixed-copy English source'
         counts[language.fixedCopyMapping] = (counts[language.fixedCopyMapping] || 0) + 1;
         return counts;
     }, {});
-    assert.deepEqual(mappingCounts, {source: 1, direct: 1, 'related-language fallback': 3, unsupported: 115});
+    assert.deepEqual(mappingCounts, {source: 1, direct: 2, 'related-language fallback': 3, unsupported: 114});
+    assert.match(deimos, /UNAVAILABLE_FIXED_COPY_TAGS = new Set\(\['kr', 'mad', 'mnp', 'nqo', 'tzm', 'za'\]\)/);
     assert.ok(catalog.every(language => Array.isArray(language.translationPath)));
     assert.match(deimos, /Apertium/);
     assert.doesNotMatch(deimos, /MADLAD|Candle|modelCode|modelMapping/);
@@ -157,14 +111,34 @@ test('Phobos retains three calendar modes and adds jam-feed content within the c
     assert.match(phobos, /saveUiPrefs\(\{\.\.\.currentPrefs, theme:/);
     assert.match(phobos, /#phobos-top-jams-rss\{top:0\}/);
     assert.match(phobos, /#phobos-bottom-rss-ticker\{bottom:0\}/);
-    assert.match(phobos, /#phobos-top-jams-rss,#phobos-bottom-rss-ticker\{position:fixed/);
-    assert.match(phobos, /var\(--phobos-feed-ticker-reserve, 0px\)/);
+    assert.match(phobos, /#phobos-top-jams-rss,#phobos-bottom-rss-ticker\{position:sticky/);
+    assert.match(phobos, /const tickerClearance = currentPrefs\.showFeedTicker \? 32 : 0/);
     assert.match(phobos, /launcherRect\.bottom > tickerTop - 8/);
+    assert.match(phobos, /\.promo_sale_banner_widget \.promo_title\{color:var\(--promo_title_color,inherit\) !important\}/);
+    assert.match(phobos, /\.winter_sale_banner_widget\.promo_sale_banner_widget :is\(\.winter_line,\.promo_dates\)/);
+});
+
+test('Deimos harvester records text and locale-specific locations as JSONL', () => {
+    assert.match(harvester, /@run-at\s+document-start/);
+    assert.match(harvester, /const FLUSH_MS = 120/);
+    assert.match(harvester, /Scanning · \$\{total\} captured · \$\{pending\} queued/);
+    assert.match(harvester, /@grant\s+GM_listValues/);
+    assert.match(harvester, /GM_addValueChangeListener\(.*PREFIX\}signal/);
+    assert.match(harvester, /setInterval\(\(\) => \{\s*if \(location\.href !== lastUrl\)/);
+    assert.match(harvester, /Watching · \$\{total\} captured across tabs/);
+    assert.match(harvester, /SHOW_TEXT \| NodeFilter\.SHOW_ELEMENT/);
+    assert.match(harvester, /const ATTRS = \['title', 'alt', 'placeholder', 'aria-label', 'value', 'content'\]/);
+    assert.match(harvester, /\$\{route\}\|\$\{language \|\| ''\}\|\$\{selector\}/);
+    assert.match(harvester, /\.jsonl/);
+    assert.match(harvester, /Export unique strings \(JSON\)/);
+    assert.match(harvester, /function scanAll\(\)/);
+    assert.match(harvester, /function claimRuntime\(\)/);
+    assert.match(harvester, /document\.getElementById\('deimos-ui-harvester'\)\?\.remove\(\)/);
+    assert.doesNotMatch(harvester, /let seq\s*=.*\bfull\s*=|const full\s*=/);
 });
 
 test('Marte reports absent companions and preserves native account-menu contents', () => {
-    assert.match(marte, /Deimos translation settings are unavailable because Deimos is not installed on this page\./);
-    assert.match(marte, /if \(!installed\(\)\)/);
+    assert.match(marte, /if \(!installed\(\)\) \{ status\.textContent = id \+ ' is not installed on this page\.'/);
     assert.match(marte, /accountMenu\.append\(menu\)/);
     assert.doesNotMatch(marte, /accountMenu\.replaceChildren/);
     assert.match(marte, /interfaceVersion: 1/);

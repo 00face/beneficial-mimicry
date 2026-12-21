@@ -1,0 +1,14 @@
+# DEI-WO-03 — Generate and Review Fixed-Copy Dictionaries
+
+- **Objective:** Produce 119 non-English dictionaries from the canonical 67-message source using evidence-qualified routes or Codex generation with recorded context review.
+- **Dependencies:** DEI-WO-01 complete; source hash and exact locale metadata available.
+- **Rite:** Generate exactly the canonical IDs; preserve metadata and full route provenance; reject blank or English-fallback values; review contextual UI terms, script, direction, and representative strings; record corrections and reviewers accurately.
+- **Reproduction command:** `APERTIUM_BIN=/tmp/marte-apertium-root/usr/bin/apertium APERTIUM_PATH=/tmp/marte-apertium-root/usr/bin APERTIUM_DATADIR=/tmp/marte-apertium-root/usr/share/apertium LD_LIBRARY_PATH=/tmp/marte-apertium-root/usr/lib/x86_64-linux-gnu node deimos/translations/v1/generate-fixed-copy.mjs --locale es --pair eng-spa --corrections deimos/translations/v1/es-corrections.json --output deimos/translations/v1/es.json`.
+- **Acceptance evidence required:** Validator output for every dictionary, per-language provenance, representative context review, and an explicit unsupported gap list for languages with no viable route.
+- **Current evidence:** Both allow-gaps validators pass at 114/120 dictionaries present and 113 non-English dictionaries validated; six are missing and marked incomplete. `kr` (Kanuri), `mad` (Madurese), `mnp` (Northern Min), `nqo` (N’Ko), `tzm` (Central Atlas Tamazight), and `za` (Zhuang) retain their exact-language route, script, rights, or quality blocker in the ledger and remain unavailable in the runtime selector. Native-speaker review is not claimed for generated dictionaries.
+- **Status:** In progress; see DEI-WO-05 rites and the locale ledger.
+- **Sequence and continuation:** All remaining unblocked tags have been processed in ascending order through `zu`. Revisit the six incomplete exact tags using qualified language routes; record generator and review truthfully, and run both allow-gaps validators after every changed locale.
+
+## JSONL authoring source
+
+`deimos/itch-ui-copy.en.jsonl` is the canonical English input: one record per line with stable `id`, `category`, and English `text`. Regenerate the archive/runtime English dictionary with `node deimos/translations/v1/generate-fixed-copy.mjs --source-only`. Both `node deimos/validate-fixed-copy.mjs --allow-gaps` and `node deimos/translations/v1/validate-archive.mjs --allow-gaps` verify record count, unique IDs, exact generated message parity, and the SHA-256 of the JSONL bytes. Run both after each locale attempt that changes data. Run both validators without `--allow-gaps` only after all 119 non-English dictionaries pass. Non-English JSON dictionaries retain their existing runtime schema. Archive publication, runtime pinning, and release acceptance remain separate gates.

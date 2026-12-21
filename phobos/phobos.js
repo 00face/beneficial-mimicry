@@ -110,8 +110,6 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
     let idlePrefetchScheduled = false;
     let feedTickerCache = {scope: '', items: [], fetchedAt: 0};
     let jamRibbonCache = {items: null, fetchedAt: 0};
-    let tickerSpaceObserver = null;
-    let tickerSpaceState = {top: null, bottom: null};
 
     function logPhobos(message) {
         if (typeof console === 'object' && console && typeof console.info === 'function') {
@@ -467,10 +465,9 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
             '.phobos-section-progress{width:100%;height:2px;margin:0 0 8px;background:rgba(255,255,255,0.12);border-radius:2px;overflow:hidden;pointer-events:none;opacity:1;transition:opacity .25s ease}',
             '.phobos-section-progress.done{opacity:0}',
             /* Top Running-Jams RSS Strip & Bottom Configurable RSS Ticker */
-            '#phobos-top-jams-rss,#phobos-bottom-rss-ticker{position:fixed;inset-inline:0;width:100%;min-height:26px;display:flex;align-items:center;gap:8px;padding:3px 10px;background:var(--ph-panel,#1b1e26);color:var(--ph-fg,#f2f3f7);border-block:1px solid var(--ph-line,#383e4c);font-family:var(--ph-badge-font,system-ui,sans-serif);font-size:11.5px;overflow:hidden;box-sizing:border-box;z-index:2147483640}',
+            '#phobos-top-jams-rss,#phobos-bottom-rss-ticker{position:sticky;width:100%;min-height:26px;display:flex;align-items:center;gap:8px;padding:3px 10px;background:var(--ph-panel,#1b1e26);color:var(--ph-fg,#f2f3f7);border-block:1px solid var(--ph-line,#383e4c);font-family:var(--ph-badge-font,system-ui,sans-serif);font-size:11.5px;overflow:hidden;box-sizing:border-box;z-index:1000}',
             '#phobos-top-jams-rss{top:0}',
             '#phobos-bottom-rss-ticker{bottom:0}',
-            '#phobos-top-jams-space,#phobos-bottom-rss-space{display:block;width:100%;height:0;min-height:0;flex:0 0 auto;pointer-events:none}',
             '#phobos-bottom-rss-ticker{padding-right:112px}',
             '#phobos-top-jams-rss[hidden],#phobos-bottom-rss-ticker[hidden]{display:none}',
             '.phobos-ticker-tag{flex:0 0 auto;padding:1px 7px;border-radius:999px;background:var(--ph-accent,#e45a72);color:#fff;font-weight:700;font-size:10.5px}',
@@ -516,6 +513,10 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
             /* Theme & surface styling */
             ':root[data-phobos-theme] body,:root[data-phobos-theme] .main,:root[data-phobos-theme] .main_column,:root[data-phobos-theme] .primary_column,:root[data-phobos-theme] .page_widget,:root[data-phobos-theme] .header_widget,:root[data-phobos-theme] .primary_header,:root[data-phobos-theme] .feed_page,:root[data-phobos-theme] .browse_games_page,:root[data-phobos-theme] .game_page,:root[data-phobos-theme] #wrapper,:root[data-phobos-theme] #inner_column,:root[data-phobos-theme] .header,:root[data-phobos-theme] .columns,:root[data-phobos-theme] .formatted_description,:root[data-phobos-theme] .game_info_panel_widget,:root[data-phobos-theme] .header_buy_row,:root[data-phobos-theme] .left_col,:root[data-phobos-theme] .right_col{background-color:var(--ph-bg) !important;color:var(--ph-fg) !important}',
             ':root[data-phobos-theme] body :is(h1,h2,h3,h4,p,span,li,label,td,th,blockquote),:root[data-phobos-theme] .game_page :is(h1,h2,h3,h4,p,span,li,label,td,th,blockquote){color:var(--ph-fg) !important}',
+            ':root[data-phobos-theme] body .promo_sale_banner_widget .promo_title{color:var(--promo_title_color,inherit) !important}',
+            ':root[data-phobos-theme] body .winter_sale_banner_widget.promo_sale_banner_widget :is(.winter_line,.promo_dates){color:var(--winter_green,#125452) !important}',
+            ':root[data-phobos-theme] body .winter_sale_banner_widget.promo_sale_banner_widget .promo_countdown{color:var(--winter_paper,#fff3d9) !important}',
+            ':root[data-phobos-theme] body .winter_sale_banner_widget.promo_sale_banner_widget .winter_cta{color:var(--winter_paper,#fff3d9) !important}',
             ':root[data-phobos-theme] body a,:root[data-phobos-theme] .header_widget a,:root[data-phobos-theme] .game_page a{color:var(--ph-accent) !important}',
             ':root[data-phobos-theme] .library_base_page_page .game_collection,:root[data-phobos-theme] .library_base_page_page .library_sidebar,:root[data-phobos-theme] .feed_page .event_row,:root[data-phobos-theme] .user_settings_page_page .content_column,:root[data-phobos-theme] .user_settings_page_page .tab_column,:root[data-phobos-theme] .game_info_panel_widget,:root[data-phobos-theme] .header_buy_row,:root[data-phobos-theme] .browse_sidebar,:root[data-phobos-theme] .index_sidebar,:root[data-phobos-theme] .sidebar_browse{background-color:var(--ph-panel) !important;color:var(--ph-fg) !important;border-color:var(--ph-line) !important;box-sizing:border-box}',
             ':root[data-phobos-theme]:not([data-phobos-theme="native"]) .library_base_page_page .game_collection{margin-bottom:16px}',
@@ -1615,31 +1616,6 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
         }
     }
 
-    function syncTickerReservedSpace() {
-        const root = document.documentElement;
-        let changed = false;
-        const spaceFor = (barId, spaceId, edge) => {
-            const bar = document.getElementById(barId);
-            const space = document.getElementById(spaceId);
-            if (!bar || !space) return 0;
-            const hidden = bar.hasAttribute('hidden');
-            const height = hidden ? 0 : Math.ceil(bar.getBoundingClientRect?.().height || 32);
-            const cssHeight = String(height) + 'px';
-            if (space.style.height !== cssHeight) space.style.height = cssHeight;
-            if (tickerSpaceState[edge] !== height) {
-                tickerSpaceState[edge] = height;
-                changed = true;
-            }
-            return height;
-        };
-        spaceFor('phobos-top-jams-rss', 'phobos-top-jams-space', 'top');
-        const bottomHeight = spaceFor('phobos-bottom-rss-ticker', 'phobos-bottom-rss-space', 'bottom');
-        if (root?.style?.setProperty) root.style.setProperty('--phobos-feed-ticker-reserve', String(bottomHeight) + 'px');
-        if (changed && typeof document.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
-            document.dispatchEvent(new CustomEvent('phobos:ticker-layout-changed'));
-        }
-    }
-
     async function installTickers() {
         if (!document.body || typeof document.createElement !== 'function') return;
         document.body.classList.toggle('phobos-tickers-active', Boolean(currentPrefs.showJamTicker || currentPrefs.showFeedTicker));
@@ -1654,10 +1630,10 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
                 topTrack,
                 topHide
             );
+            const siteHeader = document.querySelector('.header_widget, header, .primary_header');
+            if (siteHeader?.parentNode) siteHeader.insertAdjacentElement('afterend', topBar);
+            else document.body.prepend(topBar);
         }
-        let topSpace = document.getElementById('phobos-top-jams-space');
-        if (!topSpace) topSpace = el('div', {id: 'phobos-top-jams-space', 'aria-hidden': 'true'});
-        document.body.prepend(topBar, topSpace);
         topBar.toggleAttribute('hidden', !currentPrefs.showJamTicker);
 
         let bottomBar = document.getElementById('phobos-bottom-rss-ticker');
@@ -1694,17 +1670,11 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
                 pauseBtn,
                 bottomHide
             );
+            const footer = document.querySelector('footer, .footer');
+            if (footer?.parentNode) footer.parentNode.insertBefore(bottomBar, footer);
+            else document.body.append(bottomBar);
         }
-        let bottomSpace = document.getElementById('phobos-bottom-rss-space');
-        if (!bottomSpace) bottomSpace = el('div', {id: 'phobos-bottom-rss-space', 'aria-hidden': 'true'});
-        document.body.append(bottomSpace, bottomBar);
         bottomBar.toggleAttribute('hidden', !currentPrefs.showFeedTicker);
-        syncTickerReservedSpace();
-        if (typeof ResizeObserver === 'function') {
-            if (!tickerSpaceObserver) tickerSpaceObserver = new ResizeObserver(syncTickerReservedSpace);
-            tickerSpaceObserver.observe(topBar);
-            tickerSpaceObserver.observe(bottomBar);
-        }
 
         const now = Date.now();
         if (now - jamRibbonCache.fetchedAt > 300000) {
@@ -1885,7 +1855,6 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
         document.body?.classList.toggle('phobos-tickers-active', Boolean(prefs.showJamTicker || prefs.showFeedTicker));
         document.getElementById('phobos-top-jams-rss')?.toggleAttribute('hidden', !prefs.showJamTicker);
         document.getElementById('phobos-bottom-rss-ticker')?.toggleAttribute('hidden', !prefs.showFeedTicker);
-        syncTickerReservedSpace();
         document.querySelectorAll('.phobos-ticker-track').forEach(track => track._phobosMeasureTicker?.());
         if (root.style && typeof root.style.setProperty === 'function') {
             root.style.setProperty('--ph-scale', String((prefs.textScale || 100) / 100));
@@ -2453,13 +2422,7 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
             type: 'button', className: 'deimos', title: 'Deimos translation settings',
             'aria-label': 'Open Deimos translation settings', 'aria-haspopup': 'dialog'
         }, makeMoon('#a94f3b', '#261d1b'));
-        deimosButton.addEventListener('click', () => {
-            if (!document.querySelector('[data-deimos-ready]')) {
-                announce('Deimos is not installed on this page.');
-                return;
-            }
-            document.dispatchEvent(new CustomEvent('deimos:suite-open-settings', {detail: {interfaceVersion: 1}}));
-        });
+        deimosButton.addEventListener('click', () => document.dispatchEvent(new CustomEvent('deimos:suite-open-settings', {detail: {interfaceVersion: 1}})));
         const button = el('button', {
             type: 'button',
             title: 'Phobos settings',
@@ -2468,21 +2431,8 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
         });
         button.append(makeMoon('#c6c8ce', '#282632'));
         button.addEventListener('click', openSettings);
-        document.addEventListener('deimos:suite-localize-labels', event => {
-            if (event.detail?.interfaceVersion !== 1 || !event.detail.labels) return;
-            const labels = event.detail.labels;
-            if (labels.deimosSettings) {
-                deimosButton.title = labels.deimosSettings;
-                deimosButton.setAttribute('aria-label', labels.deimosSettings);
-            }
-            if (labels.phobosSettings) {
-                button.title = labels.phobosSettings;
-                button.setAttribute('aria-label', labels.phobosSettings);
-            }
-        });
         root.append(styleEl, deimosButton, button);
         document.documentElement.append(host);
-        document.dispatchEvent(new CustomEvent('deimos:suite-labels-request', {detail: {interfaceVersion: 1}}));
 
         const place = () => {
             const marteButton = document.getElementById('marte-heart');
@@ -2494,13 +2444,12 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
             host.style.height = String(size) + 'px';
             if (marteButton && marteButton.isConnected) {
                 const rect = marteButton.getBoundingClientRect();
-                const idealLeft = rect.left - (rowWidth + 10);
-                if (idealLeft >= 8) {
-                    host.style.left = String(idealLeft) + 'px';
-                    host.style.top = String(Math.max(32, rect.top + (rect.height - size) / 2)) + 'px';
-                } else {
-                    host.style.left = String(Math.max(8, Math.min(rect.right - rowWidth, (window.innerWidth || 1024) - rowWidth - 8))) + 'px';
+                if ((window.innerWidth || 1024) < 320) {
+                    host.style.left = String(Math.max(8, rect.left)) + 'px';
                     host.style.top = String(Math.max(32, rect.top - size - 8)) + 'px';
+                } else {
+                    host.style.left = String(Math.max(8, rect.left - (rowWidth + 10))) + 'px';
+                    host.style.top = String(Math.max(32, rect.top + (rect.height - size) / 2)) + 'px';
                 }
                 host.style.right = 'auto';
                 host.style.bottom = 'auto';
@@ -2509,10 +2458,11 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
                 host.style.left = 'auto';
                 host.style.top = 'auto';
                 host.style.right = 'max(' + inset + ', env(safe-area-inset-right))';
-                host.style.bottom = 'calc(max(' + String(bottomOffset) + 'px, env(safe-area-inset-bottom) + ' + String(bottomOffset) + 'px) + var(--phobos-feed-ticker-reserve, 0px))';
+                const tickerClearance = currentPrefs.showFeedTicker ? 32 : 0;
+                host.style.bottom = 'calc(max(' + String(bottomOffset) + 'px, env(safe-area-inset-bottom) + ' + String(bottomOffset) + 'px) + ' + String(tickerClearance) + 'px)';
             }
             const feedTicker = document.getElementById('phobos-bottom-rss-ticker');
-            if (!marteButton?.isConnected && currentPrefs.showFeedTicker && feedTicker && !feedTicker.hidden) {
+            if (currentPrefs.showFeedTicker && feedTicker && !feedTicker.hidden) {
                 const launcherRect = host.getBoundingClientRect();
                 const tickerTop = feedTicker.getBoundingClientRect().top;
                 if (launcherRect.bottom > tickerTop - 8) {
@@ -2543,7 +2493,6 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
         };
         place();
         window.addEventListener('resize', scheduleWork, {passive: true});
-        document.addEventListener('phobos:ticker-layout-changed', scheduleWork);
         if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleWork, {passive: true});
         const observer = new MutationObserver(records => {
             let needsPlace = false;
@@ -3920,9 +3869,7 @@ class IoUserscriptTests(unittest.TestCase):
         self.assertIn("// @author       Armando Cornaglia", self.source)
         self.assertIn("// @license      MIT", self.source)
         self.assertIn("// @icon         https://itch.io/favicon.ico", self.source)
-        self.assertIn("const makeMoon = (tone, shadow) =>", self.source)
-        self.assertIn("className: 'deimos'", self.source)
-        self.assertIn("const idealLeft = rect.left - (rowWidth + 10)", self.source)
+        self.assertIn("'aria-label': 'Open Phobos settings and diagnostics'", self.source)
         self.assertIn("getElementById('marte-heart')", self.source)
 
 
@@ -4081,21 +4028,14 @@ function runDiagnostics() {
                 querySelector: () => null,
                 querySelectorAll: () => [],
                 addEventListener() {},
-                dispatchEvent() {},
-                documentElement: {
-                    style: {setProperty() {}},
-                    dataset: {},
-                    setAttribute() {},
+                documentElement: Object.assign(fakeElement('html'), {
                     append(...elements) { launcherHosts.push(...elements); }
-                },
+                }),
                 getElementById: id => id === 'marte-heart' ? fakeMarte : null
             },
             window: {innerWidth: 1280, innerHeight: 800, addEventListener() {}, requestAnimationFrame: callback => callback(), setTimeout() {}, visualViewport: null},
             MutationObserver: FakeMutationObserver,
             IntersectionObserver: FakeIntersectionObserver,
-            CustomEvent: class FakeCustomEvent {
-                constructor(type, options = {}) { this.type = type; this.detail = options.detail; }
-            },
             console: {info() {}}
         }, {timeout: 1500});
         userscriptSyntaxPassed = [

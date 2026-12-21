@@ -702,7 +702,7 @@
         #marte-hover-card .marte-hover-more:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
         #marte-heart {
-            position: fixed; bottom: calc(max(20px, env(safe-area-inset-bottom)) + var(--phobos-feed-ticker-reserve, 0px)); right: max(20px, env(safe-area-inset-right));
+            position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); right: max(20px, env(safe-area-inset-right));
             width: 40px; height: 40px;
             background: #fa5c5c; color: white;
             border-radius: 50%; text-align: center; line-height: 42px;
@@ -715,7 +715,7 @@
         #marte-heart.active { transform: rotate(45deg); background: #333; }
 
         #marte-panel {
-            position: fixed; bottom: calc(max(70px, env(safe-area-inset-bottom) + 58px) + var(--phobos-feed-ticker-reserve, 0px)); right: max(20px, env(safe-area-inset-right)); width: min(280px, calc(100vw - 24px));
+            position: fixed; bottom: max(70px, calc(env(safe-area-inset-bottom) + 58px)); right: max(20px, env(safe-area-inset-right)); width: min(280px, calc(100vw - 24px));
             max-height: calc(100vh - 100px); max-height: max(0px, calc(100dvh - 100px));
             background: #1a1a1a; border: 1px solid #333; color: #ccc;
             border-radius: 8px; font-family: system-ui, sans-serif;
@@ -2161,12 +2161,7 @@
             button.addEventListener('click', event => {
                 event.preventDefault();
                 event.stopPropagation();
-                if (!installed()) {
-                    status.textContent = id === 'Deimos'
-                        ? 'Deimos translation settings are unavailable because Deimos is not installed on this page.'
-                        : id + ' is not installed on this page.';
-                    return;
-                }
+                if (!installed()) { status.textContent = id + ' is not installed on this page.'; return; }
                 dispatchSuiteEvent(eventName);
                 status.textContent = 'Opening ' + id + ' settings.';
             });

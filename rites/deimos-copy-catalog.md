@@ -1,0 +1,9 @@
+# DEI-WO-05 — Complete the 120-Language Fixed-Copy Catalog
+
+- **Objective:** Keep English canonical and produce reviewed dictionaries for the other 119 exact catalog tags where generation and validation are feasible.
+- **Scope boundary:** Fixed interface copy only. Never route harvested or user-generated page text through this workflow. Dictionary completion, runtime support, archive publication, and release acceptance are distinct milestones.
+- **Inputs:** `deimos/itch-ui-copy.en.jsonl`, `itch.io/deimos-ui/v1/catalog.json`, generator, validators, and `itch.io/deimos-ui/v1/locale-ledger.json`.
+- **Reproduction:** `node deimos/validate-fixed-copy.mjs --allow-gaps itch.io/deimos-ui/v1 && node itch.io/deimos-ui/v1/validate-archive.mjs --allow-gaps`.
+- **Acceptance evidence:** 67 unique canonical IDs; 120 unique tags including English; exact source hash on every completed dictionary; valid non-empty translations; honest generator and review provenance; explicit locale status/reason/next action for every open locale. Strict validators are required when all dictionaries exist.
+- **Current status:** In progress. 114/120 dictionaries are present; both allow-gaps validators pass for 113 non-English dictionaries, and six remain missing and marked incomplete. The affected exact tags are `kr`, `mad`, `mnp`, `nqo`, `tzm`, and `za`; the runtime selector keeps them unavailable. The published PR branch is pinned at `ac040e116c1070e073b82f3034feb2ddac37c4084f69174b776c02cf45c9bc25`. Follow [DEI-WO-06](deimos-copy-campaign.md). Review, merge, strict validation, and release remain separate gates.
+- **Blockers:** No sufficiently reliable exact-language first translation could be produced for Kanuri (`kr`), Madurese (`mad`), Northern Min (`mnp`), N’Ko (`nqo`), Central Atlas Tamazight (`tzm`), and Zhuang (`za`). Each ledger entry records the exact limitation and next action. Archive acceptance, runtime pinning, and release acceptance remain separate.
