@@ -8,4 +8,4 @@ Current per-locale outcomes are recorded in [`locale-ledger.json`](locale-ledger
 
 The ledger sorts all 119 non-English tags and records exact English-to-locale Argos index matches separately from Apertium and other routes. A package listing is not a translation or quality approval. Bengali currently uses Mozilla's local English-to-Bangla tiny model through Bergamot; the Argos Bengali output was rejected. No Argos-generated locale dictionary is present.
 
-Deimos pins immutable archive commit `ac040e116c1070e073b82f3034feb2ddac37c4084f69174b776c02cf45c9bc25` from `codex/marte-ux-bugfixes`. The pull request remains open and unmerged; browser and release acceptance remain separate gates.
+Deimos pins immutable archive commit `ac040e116c1070e073b82f3034feb2ddac37c4084f69174b776c02cf45c9bc25`. PR #3 merged into `main` at `01f20fb`; browser and release acceptance remain separate gates.

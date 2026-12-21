@@ -17,7 +17,7 @@ The campaign began at 3/120 dictionaries present, with `bho` (Bhojpuri) first. A
 
 ## Completion gates
 
-Run both strict validators (`node deimos/validate-fixed-copy.mjs itch.io/deimos-ui/v1` and `node itch.io/deimos-ui/v1/validate-archive.mjs`) only after all 119 non-English dictionaries are present and have passed per-locale review. If either fails, repair the identified issue and rerun both strict validators. Archive publication and immutable runtime pinning are complete for the current partial archive; PR merge, browser acceptance, and release acceptance remain independent later gates.
+Run both strict validators (`node deimos/validate-fixed-copy.mjs itch.io/deimos-ui/v1` and `node itch.io/deimos-ui/v1/validate-archive.mjs`) only after all 119 non-English dictionaries are present and have passed per-locale review. If either fails, repair the identified issue and rerun both strict validators. Archive publication and immutable runtime pinning are complete for the current partial archive; browser acceptance and release acceptance remain independent later gates.
 
 ## Current checkpoint
 
