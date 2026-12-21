@@ -4,8 +4,11 @@ import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
 
 const archive = path.dirname(fileURLToPath(import.meta.url));
+const project = path.resolve(archive, '../..');
+const authoringPath = path.join(project, 'itch-ui-copy.en.jsonl');
 const args = process.argv.slice(2);
 function option(name) {
     const index = args.indexOf(name);
@@ -18,22 +21,38 @@ function required(name) {
 }
 
 try {
+    const authoringBytes = await readFile(authoringPath);
+    const authoringRows = authoringBytes.toString('utf8').trimEnd().split(/\r?\n/).map((line, index) => {
+        try { return JSON.parse(line); }
+        catch { throw new Error(`JSONL line ${index + 1} is invalid JSON`); }
+    });
+    if (authoringRows.length !== 67 || authoringRows.some(row => !row || typeof row.id !== 'string' || typeof row.category !== 'string' || !row.category.trim() || typeof row.text !== 'string' || !row.text.trim()) || new Set(authoringRows.map(row => row.id)).size !== authoringRows.length) {
+        throw new Error('JSONL source must contain exactly 67 unique records with id, category, and non-empty text');
+    }
+    const authoringMessages = Object.fromEntries(authoringRows.map(row => [row.id, row.text]));
+    const sourceSha256 = createHash('sha256').update(authoringBytes).digest('hex');
+    const source = {schemaVersion: 1, language: 'en', sourceLanguage: 'en', mapping: 'source', fallbackLanguage: null, translationPath: [], messages: authoringMessages, provenance: {sourceFile: 'deimos/itch-ui-copy.en.jsonl', sourceSha256}};
+    const sourceOutput = path.join(archive, 'source.en.json');
+    if (args.includes('--source-only')) {
+        await writeFile(sourceOutput, JSON.stringify(source, null, 2) + '\n');
+        console.log(`Wrote canonical English source: ${authoringRows.length} messages (${sourceSha256})`);
+        process.exit(0);
+    }
     const locale = required('--locale').toLowerCase();
     const pairArg = option('--pair');
     const correctionsArg = option('--corrections');
     const outputPath = path.resolve(required('--output'));
     const codexMessagesPath = option('--codex-messages');
-    const source = JSON.parse(await readFile(path.join(archive, 'source.en.json'), 'utf8'));
+    const archivedSource = JSON.parse(await readFile(sourceOutput, 'utf8'));
     const catalogFile = JSON.parse(await readFile(path.join(archive, 'catalog.json'), 'utf8'));
     const language = catalogFile.languages?.find(entry => entry.tag === locale);
     if (!language) throw new Error(`unknown catalog language ${locale}`);
-    if (source.language !== 'en' || source.sourceLanguage !== 'en' || !source.messages || Array.isArray(source.messages)) {
-        throw new Error('archive English source metadata is invalid');
+    if (JSON.stringify(archivedSource.messages) !== JSON.stringify(source.messages) || archivedSource.provenance?.sourceSha256 !== sourceSha256) {
+        throw new Error('source.en.json is stale; run generate-fixed-copy.mjs --source-only');
     }
     const ids = Object.keys(source.messages);
     if (ids.length !== 67 || new Set(ids).size !== 67) throw new Error('English source must contain 67 unique messages');
 
-    const sourceSha256 = source.provenance?.sourceSha256;
     if (!/^[a-f0-9]{64}$/.test(String(sourceSha256 || ''))) throw new Error('canonical source hash is missing');
     if (codexMessagesPath) {
         if (correctionsArg) throw new Error('use --codex-messages or --corrections, not both');

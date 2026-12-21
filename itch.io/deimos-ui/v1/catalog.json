@@ -99,8 +99,10 @@
       "countedAs": "first language",
       "estimateDate": "2019-01-01T00:00:00Z",
       "wikidataId": "Q9610",
-      "fixedCopyMapping": "unsupported",
-      "translationPath": [],
+      "fixedCopyMapping": "direct",
+      "translationPath": [
+        "en-bn"
+      ],
       "fallbackLanguage": null
     },
     {

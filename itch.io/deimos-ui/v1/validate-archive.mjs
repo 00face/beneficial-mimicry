@@ -5,6 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const archive = path.dirname(fileURLToPath(import.meta.url));
+const project = path.resolve(archive, '../..');
 const allowGaps = process.argv.includes('--allow-gaps');
 let failures = 0;
 function check(ok, message) {
@@ -21,17 +22,38 @@ try {
         readFile(path.join(archive, 'source.en.json'), 'utf8').then(JSON.parse),
         readFile(path.join(archive, 'catalog.json'), 'utf8').then(JSON.parse)
     ]);
+    const ledger = JSON.parse(await readFile(path.join(archive, 'locale-ledger.json'), 'utf8'));
     const archiveDigest = createHash('sha256').update(sourceBytes).digest('hex');
+    const authoringBytes = await readFile(path.join(project, 'itch-ui-copy.en.jsonl'));
+    const authoringRows = authoringBytes.toString('utf8').trimEnd().split(/\r?\n/).map((line, index) => {
+        try { return JSON.parse(line); } catch { throw new Error(`JSONL line ${index + 1} is invalid JSON`); }
+    });
+    const authoringMessages = Object.fromEntries(authoringRows.map(row => [row.id, row.text]));
+    const authoringHash = createHash('sha256').update(authoringBytes).digest('hex');
     const canonicalSourceHash = sourceData.provenance?.sourceSha256;
     const catalog = catalogData.languages;
     const sourceIds = Object.keys(sourceData.messages || {});
     check(sourceData.schemaVersion === 1 && sourceData.language === 'en' && sourceData.sourceLanguage === 'en', 'English source metadata is invalid');
     check(sourceData.mapping === 'source' && sourceData.fallbackLanguage === null && Array.isArray(sourceData.translationPath) && sourceData.translationPath.length === 0, 'English source route metadata is invalid');
     check(sourceIds.length === 67 && new Set(sourceIds).size === 67, 'English source must have 67 unique IDs');
+    check(authoringRows.length === 67 && authoringRows.every(row => row && typeof row.id === 'string' && typeof row.category === 'string' && row.category && typeof row.text === 'string' && row.text.trim()), 'canonical JSONL must have 67 valid id/category/text records');
+    check(new Set(authoringRows.map(row => row.id)).size === authoringRows.length, 'canonical JSONL IDs are not unique');
+    check(JSON.stringify(sourceData.messages) === JSON.stringify(authoringMessages), 'archive English messages differ from canonical JSONL');
+    check(canonicalSourceHash === authoringHash && sourceData.provenance?.sourceFile === 'deimos/itch-ui-copy.en.jsonl', 'archive English source provenance differs from canonical JSONL');
     check(/^[a-f0-9]{64}$/.test(String(canonicalSourceHash || '')), 'English source canonical hash is invalid');
     check(catalogData.schemaVersion === 1 && catalogData.version && Array.isArray(catalog), 'catalog metadata is invalid');
     check(catalog?.length === 120 && new Set(catalog.map(language => language.tag)).size === 120, 'catalog must contain 120 unique tags');
     check(catalog?.some(language => language.tag === 'en'), 'catalog is missing English');
+
+    const expectedIncompleteTags = ['kr', 'mad', 'mnp', 'nqo', 'tzm', 'za'];
+    const incompleteTags = ledger.locales.filter(row => row.status === 'incomplete').map(row => row.locale).sort();
+    check(JSON.stringify(incompleteTags) === JSON.stringify(expectedIncompleteTags), 'locale ledger incomplete tags differ from the six documented gaps');
+    for (const tag of expectedIncompleteTags) {
+        const entry = catalog?.find(row => row.tag === tag);
+        const ledgerEntry = ledger.locales.find(row => row.locale === tag);
+        check(entry?.fixedCopyMapping === 'unsupported' && entry.translationPath.length === 0 && entry.fallbackLanguage === null, `${tag} must remain unsupported in the catalog until a qualified dictionary exists`);
+        check(ledgerEntry?.dictionary === null && ledgerEntry.generator === null && ledgerEntry.nativeSpeakerReview !== true, `${tag} incomplete ledger state must not claim a dictionary, generator, or native-speaker review`);
+    }
 
     const files = (await readdir(archive)).filter(name => /^[a-z]{2,3}\.json$/.test(name));
     const present = new Set(['en', ...files.filter(name => name !== 'en.json').map(name => name.slice(0, -5))]);
@@ -66,6 +88,7 @@ try {
     }
 
     const missing = catalog.filter(language => !present.has(language.tag));
+    check(JSON.stringify(missing.map(row => row.tag).sort()) === JSON.stringify(expectedIncompleteTags), 'missing dictionaries differ from the six incomplete ledger locales');
     console.log(`Source messages: ${sourceIds.length}`);
     console.log(`Archive source SHA-256: ${archiveDigest}`);
     console.log(`Canonical English SHA-256: ${canonicalSourceHash}`);
