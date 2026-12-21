@@ -75,7 +75,7 @@
     "companion.provider_hint": "Optional local loopback translation engine."
   },
   "provenance": {
-    "sourceFile": "deimos/itch-ui-copy.en.json",
-    "sourceSha256": "1d05015b4df5ac2829b1d934d0a212e60fd75c5f3e1193500a13408ad4f6eb5b"
+    "sourceFile": "deimos/itch-ui-copy.en.jsonl",
+    "sourceSha256": "40f7a73f3c877a40df9f1ccbde15d875bd5f2dc1dd39b3ed7a53dfbd108e7beb"
   }
 }

@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const project = path.dirname(here);
-const sourcePath = path.join(here, 'itch-ui-copy.en.json');
+const sourcePath = path.join(here, 'itch-ui-copy.en.jsonl');
 const runtimePath = path.join(here, 'deimos.js');
 const defaultDirectory = path.join(here, 'translations', 'v1');
 const allowGaps = process.argv.includes('--allow-gaps');
@@ -30,16 +30,18 @@ function parseCatalog(source) {
 
 try {
     const sourceBytes = await readFile(sourcePath);
-    const sourceFile = JSON.parse(sourceBytes.toString('utf8'));
+    const sourceRows = sourceBytes.toString('utf8').trimEnd().split(/\r?\n/).map((line, index) => {
+        try { return JSON.parse(line); } catch { throw new Error(`JSONL line ${index + 1} is invalid JSON`); }
+    });
     const runtime = await readFile(runtimePath, 'utf8');
     const catalog = parseCatalog(runtime);
     const archiveCatalog = JSON.parse(await readFile(path.join(dictionaryDirectory, 'catalog.json'), 'utf8'));
+    const ledger = JSON.parse(await readFile(path.join(dictionaryDirectory, 'locale-ledger.json'), 'utf8'));
     const sourceHash = createHash('sha256').update(sourceBytes).digest('hex');
-    const sourceRows = sourceFile.messages;
     const sourceIds = sourceRows.map(row => row.id);
     const sourceMessages = Object.fromEntries(sourceRows.map(row => [row.id, row.text]));
 
-    check(sourceFile.version === 1 && sourceFile.sourceLanguage === 'en', 'English source schema/version is invalid');
+    check(sourceRows.every(row => row && typeof row.id === 'string' && typeof row.category === 'string' && row.category && typeof row.text === 'string'), 'JSONL records must retain id, category, and text');
     check(sourceRows.length === 67, `English source has ${sourceRows.length} entries; expected 67`);
     check(new Set(sourceIds).size === sourceIds.length, 'English source IDs are not unique');
     check(sourceRows.every(row => row.category && typeof row.text === 'string' && row.text.trim()), 'English source has a missing category or text');
@@ -47,15 +49,29 @@ try {
     check(archiveCatalog.schemaVersion === 1 && archiveCatalog.version === 'wikidata-2026-12-18', 'archive catalog metadata is invalid');
     check(JSON.stringify(archiveCatalog.languages) === JSON.stringify(catalog), 'archive catalog differs from the runtime catalog');
 
+    const expectedIncompleteTags = ['kr', 'mad', 'mnp', 'nqo', 'tzm', 'za'];
+    const incompleteTags = ledger.locales.filter(row => row.status === 'incomplete').map(row => row.locale).sort();
+    check(JSON.stringify(incompleteTags) === JSON.stringify(expectedIncompleteTags), 'locale ledger incomplete tags differ from the six documented gaps');
+    for (const tag of expectedIncompleteTags) {
+        const entry = catalog.find(row => row.tag === tag);
+        const ledgerEntry = ledger.locales.find(row => row.locale === tag);
+        check(entry?.fixedCopyMapping === 'unsupported' && entry.translationPath.length === 0 && entry.fallbackLanguage === null, `${tag} must remain unsupported in the catalog until a qualified dictionary exists`);
+        check(ledgerEntry?.dictionary === null && ledgerEntry.generator === null && ledgerEntry.nativeSpeakerReview !== true, `${tag} incomplete ledger state must not claim a dictionary, generator, or native-speaker review`);
+    }
+    const unavailableDefinition = runtime.match(/const UNAVAILABLE_FIXED_COPY_TAGS = new Set\(\[([^\]]*)\]\);/);
+    const unavailableTags = new Set([...String(unavailableDefinition?.[1] || '').matchAll(/'([a-z]{2,3})'/g)].map(match => match[1]));
+    check(expectedIncompleteTags.every(tag => unavailableTags.has(tag)), 'runtime selector must keep all six incomplete locales unavailable');
+
     const archiveSource = JSON.parse(await readFile(path.join(dictionaryDirectory, 'source.en.json'), 'utf8'));
     check(archiveSource.schemaVersion === 1 && archiveSource.language === 'en' && archiveSource.sourceLanguage === 'en', 'archive English source metadata is invalid');
     check(archiveSource.mapping === 'source' && archiveSource.fallbackLanguage === null, 'archive English source mapping is invalid');
     check(JSON.stringify(archiveSource.messages) === JSON.stringify(sourceMessages), 'archive English messages do not match the canonical source');
-    check(archiveSource.provenance?.sourceSha256 === sourceHash, 'archive English source hash does not match the canonical source');
+    check(archiveSource.provenance?.sourceFile === 'deimos/itch-ui-copy.en.jsonl' && archiveSource.provenance?.sourceSha256 === sourceHash, 'archive English source provenance does not match the canonical JSONL source');
 
     const filenames = (await readdir(dictionaryDirectory)).filter(name => /^[a-z]{2,3}\.json$/.test(name));
     const available = new Set(['en', ...filenames.filter(name => name !== 'en.json').map(name => name.slice(0, -5))]);
     const gaps = catalog.filter(language => !available.has(language.tag));
+    check(JSON.stringify(gaps.map(row => row.tag).sort()) === JSON.stringify(expectedIncompleteTags), 'missing dictionaries differ from the six incomplete ledger locales');
     for (const filename of filenames) {
         const tag = filename.slice(0, -5);
         if (tag === 'en') continue;

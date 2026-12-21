@@ -513,6 +513,10 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
             /* Theme & surface styling */
             ':root[data-phobos-theme] body,:root[data-phobos-theme] .main,:root[data-phobos-theme] .main_column,:root[data-phobos-theme] .primary_column,:root[data-phobos-theme] .page_widget,:root[data-phobos-theme] .header_widget,:root[data-phobos-theme] .primary_header,:root[data-phobos-theme] .feed_page,:root[data-phobos-theme] .browse_games_page,:root[data-phobos-theme] .game_page,:root[data-phobos-theme] #wrapper,:root[data-phobos-theme] #inner_column,:root[data-phobos-theme] .header,:root[data-phobos-theme] .columns,:root[data-phobos-theme] .formatted_description,:root[data-phobos-theme] .game_info_panel_widget,:root[data-phobos-theme] .header_buy_row,:root[data-phobos-theme] .left_col,:root[data-phobos-theme] .right_col{background-color:var(--ph-bg) !important;color:var(--ph-fg) !important}',
             ':root[data-phobos-theme] body :is(h1,h2,h3,h4,p,span,li,label,td,th,blockquote),:root[data-phobos-theme] .game_page :is(h1,h2,h3,h4,p,span,li,label,td,th,blockquote){color:var(--ph-fg) !important}',
+            ':root[data-phobos-theme] body .promo_sale_banner_widget .promo_title{color:var(--promo_title_color,inherit) !important}',
+            ':root[data-phobos-theme] body .winter_sale_banner_widget.promo_sale_banner_widget :is(.winter_line,.promo_dates){color:var(--winter_green,#125452) !important}',
+            ':root[data-phobos-theme] body .winter_sale_banner_widget.promo_sale_banner_widget .promo_countdown{color:var(--winter_paper,#fff3d9) !important}',
+            ':root[data-phobos-theme] body .winter_sale_banner_widget.promo_sale_banner_widget .winter_cta{color:var(--winter_paper,#fff3d9) !important}',
             ':root[data-phobos-theme] body a,:root[data-phobos-theme] .header_widget a,:root[data-phobos-theme] .game_page a{color:var(--ph-accent) !important}',
             ':root[data-phobos-theme] .library_base_page_page .game_collection,:root[data-phobos-theme] .library_base_page_page .library_sidebar,:root[data-phobos-theme] .feed_page .event_row,:root[data-phobos-theme] .user_settings_page_page .content_column,:root[data-phobos-theme] .user_settings_page_page .tab_column,:root[data-phobos-theme] .game_info_panel_widget,:root[data-phobos-theme] .header_buy_row,:root[data-phobos-theme] .browse_sidebar,:root[data-phobos-theme] .index_sidebar,:root[data-phobos-theme] .sidebar_browse{background-color:var(--ph-panel) !important;color:var(--ph-fg) !important;border-color:var(--ph-line) !important;box-sizing:border-box}',
             ':root[data-phobos-theme]:not([data-phobos-theme="native"]) .library_base_page_page .game_collection{margin-bottom:16px}',
@@ -2418,13 +2422,7 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
             type: 'button', className: 'deimos', title: 'Deimos translation settings',
             'aria-label': 'Open Deimos translation settings', 'aria-haspopup': 'dialog'
         }, makeMoon('#a94f3b', '#261d1b'));
-        deimosButton.addEventListener('click', () => {
-            if (!document.querySelector('[data-deimos-ready]')) {
-                announce('Deimos is not installed on this page.');
-                return;
-            }
-            document.dispatchEvent(new CustomEvent('deimos:suite-open-settings', {detail: {interfaceVersion: 1}}));
-        });
+        deimosButton.addEventListener('click', () => document.dispatchEvent(new CustomEvent('deimos:suite-open-settings', {detail: {interfaceVersion: 1}})));
         const button = el('button', {
             type: 'button',
             title: 'Phobos settings',
@@ -2433,21 +2431,8 @@ const USERSCRIPT_SOURCE = `// ==UserScript==
         });
         button.append(makeMoon('#c6c8ce', '#282632'));
         button.addEventListener('click', openSettings);
-        document.addEventListener('deimos:suite-localize-labels', event => {
-            if (event.detail?.interfaceVersion !== 1 || !event.detail.labels) return;
-            const labels = event.detail.labels;
-            if (labels.deimosSettings) {
-                deimosButton.title = labels.deimosSettings;
-                deimosButton.setAttribute('aria-label', labels.deimosSettings);
-            }
-            if (labels.phobosSettings) {
-                button.title = labels.phobosSettings;
-                button.setAttribute('aria-label', labels.phobosSettings);
-            }
-        });
         root.append(styleEl, deimosButton, button);
         document.documentElement.append(host);
-        document.dispatchEvent(new CustomEvent('deimos:suite-labels-request', {detail: {interfaceVersion: 1}}));
 
         const place = () => {
             const marteButton = document.getElementById('marte-heart');
@@ -3884,7 +3869,7 @@ class IoUserscriptTests(unittest.TestCase):
         self.assertIn("// @author       Armando Cornaglia", self.source)
         self.assertIn("// @license      MIT", self.source)
         self.assertIn("// @icon         https://itch.io/favicon.ico", self.source)
-        self.assertIn("textContent: '🌘'", self.source)
+        self.assertIn("'aria-label': 'Open Phobos settings and diagnostics'", self.source)
         self.assertIn("getElementById('marte-heart')", self.source)
 
 
@@ -4011,6 +3996,12 @@ function runDiagnostics() {
             removeAttribute(name) { delete this.attributes[name]; },
             getAttribute(name) { return this.attributes[name] ?? null; },
             hasAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attributes, name); },
+            toggleAttribute(name, force) {
+                const enabled = force === undefined ? !this.hasAttribute(name) : Boolean(force);
+                if (enabled) this.setAttribute(name, '');
+                else this.removeAttribute(name);
+                return enabled;
+            },
             addEventListener() {},
             append(...children) { this.children.push(...children); },
             prepend(...children) { this.children.unshift(...children); },
@@ -4037,11 +4028,9 @@ function runDiagnostics() {
                 querySelector: () => null,
                 querySelectorAll: () => [],
                 addEventListener() {},
-                documentElement: {
-                    style: {setProperty() {}},
-                    setAttribute() {},
+                documentElement: Object.assign(fakeElement('html'), {
                     append(...elements) { launcherHosts.push(...elements); }
-                },
+                }),
                 getElementById: id => id === 'marte-heart' ? fakeMarte : null
             },
             window: {innerWidth: 1280, innerHeight: 800, addEventListener() {}, requestAnimationFrame: callback => callback(), setTimeout() {}, visualViewport: null},

@@ -6,10 +6,10 @@
   "fallbackLanguage": null,
   "translationPath": [],
   "messages": {
-    "home.browse_games": "Games verkennen",
+    "home.browse_games": "Games bekijken",
     "home.games": "Games",
-    "home.game_jams": "Gamejams",
-    "home.assets": "Assets",
+    "home.game_jams": "Game jams",
+    "home.assets": "Middelen",
     "home.tools": "Hulpmiddelen",
     "home.featured": "Uitgelicht",
     "home.popular": "Populair",
@@ -20,7 +20,7 @@
     "home.view_all": "Alles bekijken",
     "search.search": "Zoeken",
     "search.search_games": "Games zoeken",
-    "search.search_hint": "Zoeken op titel, tag of maker",
+    "search.search_hint": "Zoek op titel, tag of maker",
     "search.filter": "Filteren",
     "search.sort_by": "Sorteren op",
     "search.newest": "Nieuwste",
@@ -38,8 +38,8 @@
     "project.developer_logs": "Ontwikkelaarslogboeken",
     "project.comments": "Reacties",
     "project.community_copies": "Community-exemplaren",
-    "jam.join": "Deelnemen aan de jam",
-    "jam.submit_project": "Project inzenden",
+    "jam.join": "Meedoen aan jam",
+    "jam.submit_project": "Project indienen",
     "jam.submissions": "Inzendingen",
     "jam.view": "Jam bekijken",
     "jam.upcoming": "Binnenkort",
@@ -68,19 +68,19 @@
     "companion.marte_settings": "Marte-instellingen",
     "companion.deimos_settings": "Deimos-vertaalinstellingen",
     "companion.phobos_settings": "Phobos-instellingen",
-    "companion.toggle_theme": "Licht/donker thema van Phobos wisselen",
+    "companion.toggle_theme": "Licht / donker thema van Phobos wisselen",
     "companion.open_settings": "Deimos-vertaalinstellingen openen",
     "companion.translate_page": "Deze pagina vertalen",
     "companion.restore_original": "Origineel herstellen",
-    "companion.provider_hint": "Optionele lokale loopback-vertaalmotor."
+    "companion.provider_hint": "Optionele lokale loopback-vertaalengine."
   },
   "provenance": {
     "generator": "Codex",
-    "sourceSha256": "1d05015b4df5ac2829b1d934d0a212e60fd75c5f3e1193500a13408ad4f6eb5b",
+    "sourceSha256": "40f7a73f3c877a40df9f1ccbde15d875bd5f2dc1dd39b3ed7a53dfbd108e7beb",
     "route": [],
     "review": {
-      "status": "Codex context-reviewed",
-      "disposition": "Reviewed game discovery, jam participation, commerce, profile, account, and companion-settings labels in UI context. Native-speaker review remains outstanding.",
+      "status": "Codex-generated meaningful first translation; all 67 entries checked for UI intent and Dutch",
+      "disposition": "Natural Dutch UI first translation; compound terms and product names checked for context. No native-speaker review performed.",
       "nativeSpeakerReview": false
     }
   }

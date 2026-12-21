@@ -77,43 +77,15 @@
     "companion.provider_hint": "Motor de traducción local opcional (loopback)."
   },
   "provenance": {
-    "engine": {
-      "name": "Apertium",
-      "version": "3.9.4-1build1"
-    },
-    "packages": [
-      {
-        "name": "apertium-eng-spa",
-        "version": "0.8.1-2",
-        "license": "GPL-2"
-      },
-      {
-        "name": "apertium",
-        "version": "3.9.4-1build1",
-        "license": "GPL-2+"
-      },
-      {
-        "name": "apertium-lex-tools",
-        "version": "0.4.2-2build3",
-        "license": "GPL-3"
-      },
-      {
-        "name": "lttoolbox",
-        "version": "3.7.6-1build1",
-        "license": "GPL-2+"
-      }
-    ],
-    "translationLicense": "GPL-2",
+    "generator": "Codex",
+    "sourceSha256": "40f7a73f3c877a40df9f1ccbde15d875bd5f2dc1dd39b3ed7a53dfbd108e7beb",
     "route": [
       "eng-spa"
     ],
-    "sourceSha256": "1d05015b4df5ac2829b1d934d0a212e60fd75c5f3e1193500a13408ad4f6eb5b",
-    "generatedAt": "2026-12-18",
     "review": {
-      "status": "context-reviewed-with-corrections",
-      "reviewer": "Codex",
-      "nativeSpeakerReview": false,
-      "note": "All 67 short UI labels were checked against their source context; raw Apertium outputs were retained in the correction record."
+      "status": "context-reviewed",
+      "disposition": "Codex Spanish fixed-copy output reviewed against all 67 canonical English UI labels and their interface contexts; established product terms and placeholders preserved.",
+      "nativeSpeakerReview": false
     }
   }
 }

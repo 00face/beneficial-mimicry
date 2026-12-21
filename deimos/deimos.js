@@ -31,12 +31,15 @@
         targetLang: 'en',
         direction: 'auto',
         engineEnabled: false,
-        provider: 'libretranslate',
+        provider: 'auto',
+        disabledProviders: [],
         endpoint: 'http://127.0.0.1:5000/translate',
         translatePages: true,
         autoTranslatePages: false
     };
-    const VALID_PROVIDERS = new Set(['libretranslate', 'argos', 'opus-mt', 'ltengine', 'apertium', 'geranslator']);
+    const AUTO_PROVIDER_ORDER = ['browser', 'loopback'];
+    const VALID_PROVIDERS = new Set(['auto', 'msedge', 'libretranslate', 'argos', 'opus-mt', 'ltengine', 'apertium', 'geranslator']);
+    const DISABLEABLE_PROVIDERS = new Set(AUTO_PROVIDER_ORDER);
     const VALID_DIRECTIONS = new Set(['auto', 'ltr', 'rtl', 'vertical-rl', 'vertical-lr']);
     const LANGUAGE_CATALOG_VERSION = 'wikidata-2026-12-18';
     // CC0 Wikidata snapshot: P220 ISO 639-3 language items with P1098 speaker estimates.
@@ -52,7 +55,7 @@
         {"tag":"en","name":"English","engineCode":"en","script":"Latn","iso6393":"eng","speakerCount":379007140,"countedAs":"first language","estimateDate":"2019-01-01T00:00:00Z","wikidataId":"Q1860","fixedCopyMapping":"source","translationPath":[],"fallbackLanguage":null},
         {"tag":"hi","name":"Hindi","engineCode":"hi","script":"Deva","iso6393":"hin","speakerCount":341000000,"countedAs":"first language","estimateDate":"2019-01-01T00:00:00Z","wikidataId":"Q1568","fixedCopyMapping":"unsupported","translationPath":[],"fallbackLanguage":null},
         {"tag":"arb","name":"Standard Arabic","engineCode":"ar","script":"Arab","iso6393":"arb","speakerCount":335000000,"countedAs":"first language","estimateDate":"2023-01-01T00:00:00Z","wikidataId":"Q122602987","fixedCopyMapping":"unsupported","translationPath":[],"fallbackLanguage":null},
-        {"tag":"bn","name":"Bangla","engineCode":"bn","script":"Beng","iso6393":"ben","speakerCount":300000000,"countedAs":"first language","estimateDate":"2019-01-01T00:00:00Z","wikidataId":"Q9610","fixedCopyMapping":"unsupported","translationPath":[],"fallbackLanguage":null},
+        {"tag":"bn","name":"Bangla","engineCode":"bn","script":"Beng","iso6393":"ben","speakerCount":300000000,"countedAs":"first language","estimateDate":"2019-01-01T00:00:00Z","wikidataId":"Q9610","fixedCopyMapping":"direct","translationPath":["en-bn"],"fallbackLanguage":null},
         {"tag":"ar","name":"Arabic","engineCode":"ar","script":"Arab","iso6393":"ara","speakerCount":295000000,"countedAs":"first language","estimateDate":"2010-01-01T00:00:00Z","wikidataId":"Q13955","fixedCopyMapping":"unsupported","translationPath":[],"fallbackLanguage":null},
         {"tag":"pt","name":"Portuguese","engineCode":"pt","script":"Latn","iso6393":"por","speakerCount":254300000,"countedAs":"first language","estimateDate":"2019-01-01T00:00:00Z","wikidataId":"Q5146","fixedCopyMapping":"related-language fallback","translationPath":["eng-cat","cat-por"],"fallbackLanguage":"ca"},
         {"tag":"ru","name":"Russian","engineCode":"ru","script":"Cyrl","iso6393":"rus","speakerCount":154000000,"countedAs":"first language","estimateDate":"2019-01-01T00:00:00Z","wikidataId":"Q7737","fixedCopyMapping":"unsupported","translationPath":[],"fallbackLanguage":null},
@@ -168,7 +171,7 @@
         {"tag":"cs","name":"Czech","engineCode":"cs","script":"Latn","iso6393":"ces","speakerCount":10700000,"countedAs":"first language","estimateDate":"2019-01-01T00:00:00Z","wikidataId":"Q9056","fixedCopyMapping":"unsupported","translationPath":[],"fallbackLanguage":null},
     ];
     const LANGUAGE_BY_TAG = new Map(LANGUAGE_CATALOG.map(language => [language.tag, language]));
-    const UNAVAILABLE_FIXED_COPY_TAGS = new Set(['nqo', 'ff', 'tzm', 'za', 'kr', 'fuv', 'mnp']);
+    const UNAVAILABLE_FIXED_COPY_TAGS = new Set(['kr', 'mad', 'mnp', 'nqo', 'tzm', 'za']);
     const TARGET_LANGUAGE_OPTIONS = LANGUAGE_CATALOG.map(({tag, name}) => [tag, name, UNAVAILABLE_FIXED_COPY_TAGS.has(tag)]);
     const UI_BUNDLES = {
         en: {
@@ -222,8 +225,9 @@
         }
     };
 
-    const MACHINE_UI_DATA_REVISION = '__BENEFICIAL_MIMICRY_COMMIT__';
+    const MACHINE_UI_DATA_REVISION = 'ac040e116c1070e073b82f3034feb2ddac37c4084f69174b776c02cf45c9bc25';
     const MACHINE_UI_DATA_BASE = 'https://raw.githubusercontent.com/00face/beneficial-mimicry/' + MACHINE_UI_DATA_REVISION + '/itch.io/deimos-ui/v1/';
+    const ORIGINAL_PAGE_LANG = String(document.documentElement?.lang || '');
     let MACHINE_UI_DICTIONARIES = {};
     const MACHINE_UI_SOURCE_INDEX = new Map();
     const SITE_UI_TEXT_SELECTOR = 'a,button,label,summary,th,h1,h2,h3,[role="button"],.button';
@@ -236,6 +240,7 @@
     const bundledTranslatedNodes = new Set();
     const liveTranslatedNodes = new Set();
     const translationCache = new Map();
+    const providerCooldowns = new Map();
     const MAX_TRANSLATION_CACHE_ENTRIES = 1000;
     let prefs = {...DEFAULT_PREFS};
     let drawerOpen = false;
@@ -488,7 +493,7 @@
         const entry = machineDictionaryFor(prefs.targetLang);
         const messages = entry?.messages;
         if (!root || !messages || entry.mapping === 'unsupported') return {count: 0, mapping: entry?.mapping || 'missing'};
-        const excluded = '#deimos-settings-host,#deimos-language-control,#phobos-launcher-host,#phobos-settings-host,#phobos-jam-wheel,#phobos-top-jams-rss,#phobos-bottom-rss-ticker,#phobos-account-settings-section,#marte-panel,#marte-modal-overlay,#marte-suite-menu,[aria-hidden="true"]';
+        const excluded = '#deimos-settings-host,#deimos-language-control,#deimos-translation-live-status,#phobos-launcher-host,#phobos-settings-host,#phobos-jam-wheel,#phobos-top-jams-rss,#phobos-bottom-rss-ticker,#phobos-account-settings-section,#marte-panel,#marte-modal-overlay,#marte-suite-menu,[aria-hidden="true"]';
         const isExcluded = element => Boolean(element.closest && element.closest(excluded));
         const allowedAttributes = [...MACHINE_UI_ATTRIBUTE_NAMES, 'value'];
         let count = 0;
@@ -591,7 +596,7 @@
         const locale = String(src.targetLang || src.locale || 'en').slice(0, 12);
         const targetLang = locale;
         const direction = 'auto';
-        const provider = VALID_PROVIDERS.has(src.provider) ? src.provider : 'libretranslate';
+        const provider = VALID_PROVIDERS.has(src.provider) ? src.provider : DEFAULT_PREFS.provider;
         const endpoint = isLoopbackEndpoint(src.endpoint) ? String(src.endpoint) : DEFAULT_PREFS.endpoint;
         return {
             locale,
@@ -599,6 +604,7 @@
             direction,
             engineEnabled: Boolean(src.engineEnabled),
             provider,
+            disabledProviders: Array.isArray(src.disabledProviders) ? [...new Set(src.disabledProviders.filter(p => DISABLEABLE_PROVIDERS.has(p)))] : [],
             endpoint,
             // Accept the earlier preference name without changing its stored meaning.
             translatePages: src.translatePages !== false && src.translateGamePages !== false,
@@ -624,29 +630,21 @@
 
     function localizeCompanionLabels() {
         const strings = bundleFor(prefs.targetLang);
+        const launcher = document.querySelector('#phobos-launcher-host button');
+        if (launcher) launcher.setAttribute('title', strings.openSettings);
         const live = document.getElementById('phobos-sr-announcer');
         if (live && !live.textContent) {
             live.setAttribute('lang', prefs.locale);
         }
         const menu = document.getElementById('marte-suite-menu');
         if (menu) {
-            menu.querySelectorAll('[data-deimos-label]').forEach(node => {
-                const key = node.getAttribute('data-deimos-label');
-                const value = strings[key];
+            const keys = ['suiteTitle', 'marteSettings', 'deimosSettings', 'phobosSettings', 'toggleTheme'];
+            menu.querySelectorAll('[data-deimos-label]').forEach((node, index) => {
+                const value = strings[keys[index]];
                 if (value && node.textContent !== value) node.textContent = value;
             });
         }
-        document.dispatchEvent(new CustomEvent('deimos:suite-localize-labels', {detail: {
-            interfaceVersion: 1,
-            labels: {
-                deimosSettings: strings.deimosSettings,
-                phobosSettings: strings.phobosSettings
-            }
-        }}));
     }
-    document.addEventListener('deimos:suite-labels-request', event => {
-        if (!event.detail || event.detail.interfaceVersion === 1) localizeCompanionLabels();
-    });
 
     let headerTargetSelect = null;
     let headerTranslationStatus = null;
@@ -681,7 +679,7 @@
             restoreBundledInterface();
             targetCapabilitySupported = null;
             targetCapabilityCode = null;
-            prefs = sanitizePrefs({...prefs, locale: targetLang, targetLang, direction: 'auto', engineEnabled: true, autoTranslatePages: true});
+            prefs = sanitizePrefs({...prefs, locale: targetLang, targetLang, direction: 'auto', engineEnabled: true, provider: 'auto', autoTranslatePages: true});
             await gmSet(PREFS_KEY, JSON.stringify(prefs));
             applyScriptDirection();
             localizeCompanionLabels();
@@ -695,10 +693,11 @@
             }
             localizeSiteInterface(document.body);
             const notice = machineTranslationNotice(targetLang);
-            headerTranslationStatus.textContent = [notice, 'Checking local translation support…'].filter(Boolean).join(' ');
-            const capability = await checkTargetCapability(targetLang);
-            if (!capability.supported) {
-                headerTranslationStatus.textContent = [notice, capability.message].filter(Boolean).join(' ');
+            const targetCode = LANGUAGE_BY_TAG.get(targetLang.toLowerCase())?.engineCode || targetLang;
+            const pageBase = ORIGINAL_PAGE_LANG.toLowerCase().split('-')[0];
+            const pageCode = LANGUAGE_BY_TAG.get(pageBase)?.engineCode || pageBase;
+            if (ORIGINAL_PAGE_LANG && targetCode.toLowerCase() === pageCode.toLowerCase()) {
+                headerTranslationStatus.textContent = 'Target language matches the page language (' + targetCode + '). Pick a different language.';
                 return;
             }
             headerTranslationStatus.textContent = [notice, 'Translating page text…'].filter(Boolean).join(' ');
@@ -759,7 +758,7 @@
         const isEligible = node => {
             const text = (node.nodeValue || '').trim();
             const parent = node.parentElement;
-            return Boolean(text && text.length <= 1200 && parent && !parent.closest('script,style,noscript,textarea,input,select,option,button,[contenteditable="true"],[data-deimos-machine-translated="true"],#deimos-settings-host,#deimos-language-control,#phobos-launcher-host,#phobos-settings-host,#phobos-jam-wheel,#phobos-top-jams-rss,#phobos-bottom-rss-ticker,#phobos-account-settings-section,#marte-panel,#marte-modal-overlay,#marte-suite-menu,[aria-hidden="true"]'));
+            return Boolean(text && text.length <= 1200 && parent && !parent.closest('script,style,noscript,textarea,input,select,option,button,[contenteditable="true"],[data-deimos-machine-translated="true"],#deimos-settings-host,#deimos-language-control,#deimos-translation-live-status,#phobos-launcher-host,#phobos-settings-host,#phobos-jam-wheel,#phobos-top-jams-rss,#phobos-bottom-rss-ticker,#phobos-account-settings-section,#marte-panel,#marte-modal-overlay,#marte-suite-menu,[aria-hidden="true"]'));
         };
         if (root.nodeType === Node.TEXT_NODE) return isEligible(root) ? [root] : [];
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -772,10 +771,10 @@
         return nodes;
     }
 
-    async function translateViaLoopback(text) {
+    async function translateViaLoopback(text, adapter = prefs.provider) {
         if (!prefs.engineEnabled || !isLoopbackEndpoint(prefs.endpoint)) return null;
         const engineTarget = targetCapabilityCode || LANGUAGE_BY_TAG.get(prefs.targetLang.toLowerCase())?.engineCode || prefs.targetLang;
-        const key = prefs.provider + '|' + engineTarget + '|' + text;
+        const key = adapter + '|' + engineTarget + '|' + text;
         if (translationCache.has(key)) return translationCache.get(key);
         const res = await gmRequest({
             method: 'POST',
@@ -785,7 +784,7 @@
                 q: text,
                 source: 'auto',
                 target: engineTarget,
-                provider: prefs.provider,
+                provider: adapter,
                 format: 'text'
             }),
             timeout: 8000,
@@ -807,6 +806,56 @@
             translationCache.set(key, translated);
         }
         return translated;
+    }
+
+    async function detectedSourceLanguage() {
+        const pageLang = ORIGINAL_PAGE_LANG.trim();
+        if (/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(pageLang)) return pageLang.toLowerCase().split('-')[0];
+        try {
+            if (typeof LanguageDetector !== 'undefined' && LanguageDetector.availability && LanguageDetector.create) {
+                const availability = await LanguageDetector.availability();
+                if (availability === 'available' || availability === 'downloadable' || availability === 'downloading') {
+                    const detector = await LanguageDetector.create();
+                    const result = await detector.detect((document.body?.innerText || '').slice(0, 2000));
+                    await detector.destroy?.();
+                    if (result?.[0]?.confidence >= 0.8 && /^[a-z]{2,3}$/i.test(result[0].detectedLanguage)) return result[0].detectedLanguage.toLowerCase();
+                }
+            }
+        } catch (_error) { /* Provider auto-detection remains available. */ }
+        return '';
+    }
+
+    async function translateViaProvider(provider, text, source, target) {
+        if (provider === 'loopback') return translateViaLoopback(text, 'libretranslate');
+        if (provider === 'msedge') return prefs.engineEnabled ? translateViaLoopback(text, 'msedge') : null;
+        if (provider === 'browser') {
+            if (typeof Translator === 'undefined' || typeof Translator.create !== 'function') return null;
+            if (!source) return null;
+            const options = {sourceLanguage: source, targetLanguage: target};
+            try {
+                const availability = await Translator.availability(options);
+                if (!['available', 'downloadable', 'downloading'].includes(availability)) return null;
+                const translator = await Translator.create(options);
+                try { return await translator.translate(text); } finally { await translator.destroy?.(); }
+            } catch (_error) { return null; }
+        }
+        return null;
+    }
+
+    async function translateWithFallback(text, source, usage) {
+        const target = LANGUAGE_BY_TAG.get(prefs.targetLang.toLowerCase())?.engineCode || prefs.targetLang;
+        const sourceCode = source ? (LANGUAGE_BY_TAG.get(source)?.engineCode || source) : '';
+        const order = prefs.provider === 'auto' ? AUTO_PROVIDER_ORDER : ['loopback'];
+        for (const provider of order) {
+            if (prefs.disabledProviders.includes(provider) || ((provider === 'loopback' || provider === 'msedge') && (!prefs.engineEnabled || !isLoopbackEndpoint(prefs.endpoint)))) continue;
+            try {
+                const result = await translateViaProvider(provider, text, sourceCode, target);
+                if (result) { usage.set(provider, (usage.get(provider) || 0) + 1); return result; }
+            } catch (error) {
+                providerCooldowns.set(`${provider}|${sourceCode || 'auto'}|${target}`, Date.now() + (error?.message === 'HTTP 429' ? 60000 : 600000));
+            }
+        }
+        return null;
     }
 
     function setTranslationStatus(message) {
@@ -832,44 +881,52 @@
             setTranslationStatus('Restored original page text (' + strings.restoreOriginal + ').');
             return;
         }
-        const targets = getPageTextTargets(root);
-        if (!targets.length) {
-            setTranslationStatus([notice, 'No eligible text found on this page.'].filter(Boolean).join(' '));
+        const targetCode = LANGUAGE_BY_TAG.get(prefs.targetLang.toLowerCase())?.engineCode || prefs.targetLang;
+        const pageBase = ORIGINAL_PAGE_LANG.toLowerCase().split('-')[0];
+        const pageCode = LANGUAGE_BY_TAG.get(pageBase)?.engineCode || pageBase;
+        if (ORIGINAL_PAGE_LANG && targetCode.toLowerCase() === pageCode.toLowerCase()) {
+            if (root === document.body) setTranslationStatus('Target language matches the page language (' + targetCode + '). Pick a different language.');
             return;
         }
-        if (!prefs.engineEnabled) {
+        const targets = getPageTextTargets(root);
+        if (!targets.length) {
+            if (root === document.body) setTranslationStatus([notice, 'No eligible text found on this page.'].filter(Boolean).join(' '));
+            return;
+        }
+        if (!prefs.engineEnabled && prefs.provider !== 'auto') {
             setTranslationStatus([notice, 'Page translation is disabled. Enable the local engine in Deimos settings before sending page text.'].filter(Boolean).join(' '));
             return;
         }
-        if (refreshCapabilities) {
+        if (refreshCapabilities && prefs.provider !== 'auto') {
             targetCapabilitySupported = null;
             targetCapabilityCode = null;
         }
-        if (targetCapabilitySupported === null) await checkTargetCapability(prefs.targetLang);
-        if (targetCapabilitySupported !== true) {
+        if (prefs.provider !== 'auto' && targetCapabilitySupported === null) await checkTargetCapability(prefs.targetLang);
+        if (prefs.provider !== 'auto' && targetCapabilitySupported !== true) {
             setTranslationStatus([notice, 'The configured local engine does not support or could not verify target ' + prefs.targetLang + '. Bundled interface text remains available.'].filter(Boolean).join(' '));
             return;
         }
         let count = 0;
+        const providerUsage = new Map();
+        const sourceLanguage = prefs.provider === 'auto' ? await detectedSourceLanguage() : '';
         const eligible = targets.filter(node => !translatedNodes.has(node));
         try {
             for (let offset = 0; offset < eligible.length; offset += 80) {
                 if (generation !== translationGeneration) break;
                 const batch = eligible.slice(offset, offset + 80);
-                for (const node of batch) {
-                    if (generation !== translationGeneration) break;
+                for (let i = 0; i < batch.length; i += 4) await Promise.all(batch.slice(i, i + 4).map(async node => {
+                    if (generation !== translationGeneration) return;
                     const text = (node.nodeValue || '').trim();
-                    if (!text || text.length > 1200 || !node.isConnected) continue;
+                    if (!text || text.length > 1200 || !node.isConnected) return;
                     if (!originalTextMap.has(node)) originalTextMap.set(node, node.nodeValue);
-                    const translated = await translateViaLoopback(text);
+                    const translated = prefs.provider === 'auto'
+                        ? await translateWithFallback(text, sourceLanguage, providerUsage)
+                        : await translateViaLoopback(text);
                     if (generation === translationGeneration && translated && node.isConnected) {
-                        translatedTextMap.set(node, translated);
-                        node.nodeValue = translated;
-                        translatedNodes.add(node);
-                        liveTranslatedNodes.add(node);
-                        count++;
+                        translatedTextMap.set(node, translated); node.nodeValue = translated;
+                        translatedNodes.add(node); liveTranslatedNodes.add(node); count++;
                     }
-                }
+                }));
                 if (generation === translationGeneration) setTranslationStatus('Translated ' + String(count) + ' text blocks; batch ' + String(Math.floor(offset / 80) + 1) + ' of ' + String(Math.ceil(eligible.length / 80)) + '.');
             }
         } catch (error) {
@@ -877,7 +934,7 @@
         }
         isTranslated = liveTranslatedNodes.size > 0;
         if (generation === translationGeneration) {
-            if (count) setTranslationStatus([notice, 'Translated ' + String(count) + ' text blocks via ' + prefs.provider + '.'].filter(Boolean).join(' '));
+            if (count) setTranslationStatus([notice, 'Translated ' + String(count) + ' text blocks via ' + (prefs.provider === 'auto' ? [...providerUsage].map(([provider, used]) => `${provider} (${used})`).join(', ') : prefs.provider) + '.'].filter(Boolean).join(' '));
             else setTranslationStatus([notice, 'No text was translated. Check the local engine and try again.'].filter(Boolean).join(' '));
         }
         } finally {
@@ -903,6 +960,10 @@
         const providerSel = el('select', null,
             ...[...VALID_PROVIDERS].map(p => el('option', {value: p, selected: prefs.provider === p, textContent: p}))
         );
+        const disabledProviderChecks = AUTO_PROVIDER_ORDER.map(provider => {
+            const checkbox = el('input', {type: 'checkbox', checked: !prefs.disabledProviders.includes(provider)});
+            return {provider, checkbox, row: el('label', {className: 'row'}, checkbox, document.createTextNode(` Enable ${provider}`))};
+        });
         const endpointInput = el('input', {type: 'url', value: prefs.endpoint, placeholder: 'http://127.0.0.1:5000/translate'});
         const statusEl = el('p', {className: 'note', role: 'status', 'aria-live': 'polite'});
         translationStatus = statusEl;
@@ -919,6 +980,7 @@
                 engineEnabled: engineChk.checked,
                 autoTranslatePages: prefs.autoTranslatePages,
                 provider: providerSel.value,
+                disabledProviders: disabledProviderChecks.filter(item => !item.checkbox.checked).map(item => item.provider),
                 endpoint: endpointInput.value.trim()
             });
             if (previousTarget !== prefs.targetLang || previousEngineState !== prefs.engineEnabled || previousEndpoint !== prefs.endpoint) translationGeneration++;
@@ -974,6 +1036,10 @@
                 el('summary', {textContent: 'Advanced local translation engine settings'}),
                 el('label', {className: 'row'}, engineChk, document.createTextNode('Enable loopback translation hook')),
                 el('label', {textContent: 'Backend Adapter'}, providerSel),
+                el('p', {className: 'note', textContent: 'Auto tries the browser Translator API, then the enabled loopback engine. Dynamic page text stays in the browser or on the configured 127.0.0.1 loopback bridge.'}),
+                el('fieldset', null, el('legend', {textContent: 'Auto provider order and destinations'}),
+                    el('p', {className: 'note', textContent: '1 Browser Translator API; 2 enabled loopback endpoint below.'}),
+                    ...disabledProviderChecks.map(item => item.row)),
                 el('label', {textContent: 'Loopback Endpoint'}, endpointInput),
                 el('p', {className: 'note', textContent: strings.providerHint})
             ),
@@ -1041,19 +1107,23 @@
                 applyScriptDirection();
                 localizeCompanionLabels();
                 localizeSiteInterface(document.body);
-                if (prefs.autoTranslatePages && prefs.engineEnabled && targetCapabilitySupported !== false) {
+                if (prefs.autoTranslatePages && (prefs.engineEnabled || prefs.provider === 'auto') && (prefs.provider === 'auto' || targetCapabilitySupported !== false)) {
                     setTimeout(() => {
-                        if (prefs.autoTranslatePages && prefs.engineEnabled) translatePageBlocks(document.body, false, true);
+                        if (prefs.autoTranslatePages && (prefs.engineEnabled || prefs.provider === 'auto')) translatePageBlocks(document.body, false, true);
                     }, 120);
                 }
             }
             if (pageObserver || !document.body || typeof MutationObserver !== 'function') return;
             let scheduled = false;
             const pendingCandidates = new Set();
+            const inOwnUi = node => (node?.nodeType === Node.ELEMENT_NODE ? node : node?.parentElement)
+                ?.closest?.('#deimos-translation-live-status,#deimos-language-control');
             pageObserver = new MutationObserver(records => {
                 watchPage();
                 for (const record of records) {
+                    if (inOwnUi(record.target)) continue;
                     for (const added of record.addedNodes || []) {
+                        if (inOwnUi(added)) continue;
                         if (added.nodeType !== Node.ELEMENT_NODE && added.nodeType !== Node.TEXT_NODE) continue;
                         localizeSiteInterface(added);
                         pendingCandidates.add(added);
@@ -1072,7 +1142,7 @@
                     pendingCandidates.add(node);
                 }
                 isTranslated = liveTranslatedNodes.size > 0;
-                if (!prefs.autoTranslatePages || !prefs.engineEnabled || targetCapabilitySupported === false || scheduled || !pendingCandidates.size) return;
+                if (!prefs.autoTranslatePages || (!prefs.engineEnabled && prefs.provider !== 'auto') || (prefs.provider !== 'auto' && targetCapabilitySupported === false) || scheduled || !pendingCandidates.size) return;
                 scheduled = true;
                 setTimeout(async () => {
                     scheduled = false;
@@ -1084,7 +1154,7 @@
             pageObserver.observe(document.body, {childList: true, characterData: true, subtree: true});
         };
         watchPage();
-        if (prefs.autoTranslatePages && prefs.engineEnabled) setTimeout(() => translatePageBlocks(), 120);
+        if (prefs.autoTranslatePages && (prefs.engineEnabled || prefs.provider === 'auto')) setTimeout(() => translatePageBlocks(), 120);
         document.addEventListener('phobos:dom-enhanced', watchPage);
         window.addEventListener('popstate', watchPage);
         window.addEventListener('hashchange', watchPage);

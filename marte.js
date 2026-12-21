@@ -2161,12 +2161,7 @@
             button.addEventListener('click', event => {
                 event.preventDefault();
                 event.stopPropagation();
-                if (!installed()) {
-                    status.textContent = id === 'Deimos'
-                        ? 'Deimos translation settings are unavailable because Deimos is not installed on this page.'
-                        : id + ' is not installed on this page.';
-                    return;
-                }
+                if (!installed()) { status.textContent = id + ' is not installed on this page.'; return; }
                 dispatchSuiteEvent(eventName);
                 status.textContent = 'Opening ' + id + ' settings.';
             });
