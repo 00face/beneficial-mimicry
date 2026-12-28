@@ -1,4 +1,7 @@
-# Deimos fixed-copy dictionaries
+# Deimos legacy fixed-copy dictionaries
+
+> **Legacy scope:** these dictionaries cover the former 67-message source only. They are incomplete against the current 19,200-ID corpus and do not count as current locale coverage. The new full-corpus English shards are in `../v2/`; no non-English v2 dictionary is complete yet.
+
 
 This is the published Deimos fixed-copy archive for PR #3. It contains 114 of 120 dictionaries: English and 113 validated non-English dictionaries. The six incomplete exact tags are `kr`, `mad`, `mnp`, `nqo`, `tzm`, and `za`. The canonical English authoring source is [`../../itch-ui-copy.en.jsonl`](../../itch-ui-copy.en.jsonl), with one JSON object per line and `id`, `category`, and `text` fields. `source.en.json` is the generated runtime/archive dictionary shape; locale files are keyed by the same IDs. `catalog.json` records the matching runtime catalog. `generate-fixed-copy.mjs --source-only` validates the JSONL and regenerates `source.en.json`; locale generation validates that the derived dictionary still matches JSONL. The source hash is SHA-256 of the exact JSONL bytes. The generator supports Apertium plus a reviewed correction ledger, or directly supplied Codex translations with an explicit review disposition. Codex output records no package or output-license claims and requires `nativeSpeakerReview: false`. Run `node validate-archive.mjs` for strict release validation or `node validate-archive.mjs --allow-gaps` while translations remain in progress.
 

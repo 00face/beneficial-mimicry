@@ -1,4 +1,6 @@
-# Deimos fixed-copy coverage status
+# Deimos legacy fixed-copy coverage status
+
+> **Legacy scope:** counts below describe the former 67-message source only. Every listed non-English dictionary is incomplete against the current 19,200-ID corpus and does not count as current corpus coverage. Full-corpus English data is published under `../v2/`; non-English v2 coverage is currently 0/119.
 
 **Status:** Incomplete; keep the complete-data pull request open.
 
