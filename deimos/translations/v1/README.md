@@ -1,9 +1,12 @@
-# Deimos fixed-copy dictionaries
+# Deimos full-corpus translation staging
 
-This directory is a staging set for the 120-language Deimos fixed-copy catalog. `source.en.json` is derived from the 67-message source; locale files are keyed by the same IDs. `catalog.json` records the matching runtime catalog. `generate-fixed-copy.mjs` supports Apertium plus a reviewed correction ledger, or directly supplied Codex translations with an explicit review disposition. Codex output records no package or output-license claims and requires `nativeSpeakerReview: false`. Run `node validate-archive.mjs` for strict release validation or `node validate-archive.mjs --allow-gaps` while translations remain in progress.
+`source.en.json` contains 19,200 stable message IDs derived from `../../captured-itch-copy.en.jsonl` (116,633 captured occurrences). `catalog.json`, `generate-fixed-copy.mjs`, `validate-archive.mjs`, `build-shards.mjs`, and `assemble-locale.mjs` define the current authoring and release contract. `classify-source.mjs` emits `classification.json`, retaining every ID and exact source text as `translate`, `preserve_exact`, or `review`.
 
-For Codex output, provide a JSON file with exactly 67 translated `messages` keyed by source ID and a `review` object containing `status`, `disposition`, and `nativeSpeakerReview: false`; invoke with `--locale TAG --codex-messages FILE --output PATH`. The generator validates coverage, rejects English-only fallback, and copies catalog routing metadata.
+Run:
 
-Current coverage and the Apertium route audit are documented in [`COVERAGE.md`](COVERAGE.md) and [`apertium-route-candidates.json`](apertium-route-candidates.json). English and Spanish are present. No English fallback file is published for missing locales. Spanish is machine-translated with recorded context corrections; native-speaker review has not occurred. The Spanish data license and package notices are in [`LICENSES.md`](LICENSES.md).
+- `node classify-source.mjs` to regenerate the conservative triage file.
+- `node build-shards.mjs --locale en` to produce the complete English manifest and bounded shards.
+- `node validate-archive.mjs --allow-gaps` while non-English full-corpus dictionaries remain incomplete.
+- `node validate-archive.mjs` only when every present non-English dictionary has exact 19,200-ID coverage.
 
-This staging set is not yet pinned by Deimos. The destination archive revision must remain unpublished in the runtime until the complete-data pull request is reviewed and merged.
+The 67-message dictionaries in the runtime `itch.io/deimos-ui/v1/` archive are legacy data. They remain explicitly incomplete against this corpus and do not count as locale coverage. The initial full-corpus runtime release is under `itch.io/deimos-ui/v2/`, with complete English shards only. Missing non-English v2 manifests are unavailable and runtime fixed-copy labels fall back to the English source.

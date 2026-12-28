@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "sourceSha256": "0d2d36b10303b80be56d5e34113fd6943029265fdd0d9c05c573e63043656da8",
+  "dictionarySha256": "a45003f469727303628e0789c3d1d080abc82ad0afe95b8990fbf2a2f580416b",
+  "expectedMessages": 19200,
+  "coveredMessages": 19200,
+  "complete": true,
+  "mapping": "source",
+  "fallbackLanguage": null,
+  "translationPath": [],
+  "provenance": {
+    "sourceFile": "deimos/captured-itch-copy.en.jsonl",
+    "sourceSha256": "0d2d36b10303b80be56d5e34113fd6943029265fdd0d9c05c573e63043656da8",
+    "uniqueStrings": 19200,
+    "occurrences": 116633
+  },
+  "shards": [
+    {
+      "id": "0000",
+      "file": "en.0000.json",
+      "sha256": "a2b88185b9549824a62a721ec89c82543a57e91f5da50f7599dfb99970d99701",
+      "bytes": 196341,
+      "messages": 1668
+    },
+    {
+      "id": "0001",
+      "file": "en.0001.json",
+      "sha256": "9456f8bf238d307d183698007f9d2db42c62a777e66062be320f0302adc4cce1",
+      "bytes": 196556,
+      "messages": 1688
+    },
+    {
+      "id": "0002",
+      "file": "en.0002.json",
+      "sha256": "569442c67c4fe2b3fe16195617fefd682ee931a973b3a41ae848259723ee60d3",
+      "bytes": 196603,
+      "messages": 1660
+    },
+    {
+      "id": "0003",
+      "file": "en.0003.json",
+      "sha256": "47e21ae2992eca584c3624c64fbe586a218017776b16d0651a9595c5b292b0b1",
+      "bytes": 196602,
+      "messages": 1655
+    },
+    {
+      "id": "0004",
+      "file": "en.0004.json",
+      "sha256": "746807c52fa065ddef245829186372260e5cd4043ce8003072d6255a13e35f76",
+      "bytes": 196591,
+      "messages": 1656
+    },
+    {
+      "id": "0005",
+      "file": "en.0005.json",
+      "sha256": "49696ae99f9db1aad99c4abefc2f003c1c8890846c1f409abfc859de2c625ef9",
+      "bytes": 196549,
+      "messages": 1639
+    },
+    {
+      "id": "0006",
+      "file": "en.0006.json",
+      "sha256": "6f14c5c9766c81ddda28f8d93b370d142c2e513f26c1fade916950e983ae613f",
+      "bytes": 196479,
+      "messages": 1658
+    },
+    {
+      "id": "0007",
+      "file": "en.0007.json",
+      "sha256": "6b2684a395a7a73b9f1e1fed1e1b6bdc16452f56d251b738108d90d05c91334d",
+      "bytes": 196582,
+      "messages": 1640
+    },
+    {
+      "id": "0008",
+      "file": "en.0008.json",
+      "sha256": "ea516fb90f11b4462be0d9f7976aa93454fcde3992825589ebe19bbe328c93fb",
+      "bytes": 196580,
+      "messages": 1668
+    },
+    {
+      "id": "0009",
+      "file": "en.0009.json",
+      "sha256": "c712a58b7488b56f605a144ce10707f35bfaf7a46d113646a471fc7e2a58b872",
+      "bytes": 196605,
+      "messages": 1640
+    },
+    {
+      "id": "0010",
+      "file": "en.0010.json",
+      "sha256": "31d31021d30edc62987e04ab0a4e43afa9e55a41f4100f382926a17e5424bc6c",
+      "bytes": 196561,
+      "messages": 1654
+    },
+    {
+      "id": "0011",
+      "file": "en.0011.json",
+      "sha256": "26068de009fa563bd59ed86b976e62c7d5021d990ca56d105af067883c54dee5",
+      "bytes": 113811,
+      "messages": 974
+    }
+  ]
+}

@@ -4,8 +4,13 @@ import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
 
 const archive = path.dirname(fileURLToPath(import.meta.url));
+const project = path.resolve(archive, '../..');
+// The capture ledger is the canonical fixed-copy source. Keep the older 67
+// string authoring file as migration evidence only.
+const authoringPath = path.join(project, 'captured-itch-copy.en.jsonl');
 const args = process.argv.slice(2);
 function option(name) {
     const index = args.indexOf(name);
@@ -18,22 +23,38 @@ function required(name) {
 }
 
 try {
+    const authoringBytes = await readFile(authoringPath);
+    const authoringRows = authoringBytes.toString('utf8').trimEnd().split(/\r?\n/).map((line, index) => {
+        try { return JSON.parse(line); }
+        catch { throw new Error(`JSONL line ${index + 1} is invalid JSON`); }
+    });
+    if (authoringRows.length !== 19200 || authoringRows.some(row => !row || typeof row.id !== 'string' || typeof row.text !== 'string' || !row.text.trim() || !Array.isArray(row.occurrences) || !row.occurrences.length) || new Set(authoringRows.map(row => row.id)).size !== authoringRows.length) {
+        throw new Error('Captured JSONL source must contain exactly 19,200 unique records with occurrence provenance');
+    }
+    const authoringMessages = Object.fromEntries(authoringRows.map(row => [row.id, row.text]));
+    const sourceSha256 = createHash('sha256').update(authoringBytes).digest('hex');
+    const source = {schemaVersion: 2, language: 'en', sourceLanguage: 'en', mapping: 'source', fallbackLanguage: null, translationPath: [], messages: authoringMessages, provenance: {sourceFile: 'deimos/captured-itch-copy.en.jsonl', sourceSha256, uniqueStrings: authoringRows.length, occurrences: authoringRows.reduce((sum, row) => sum + row.occurrences.length, 0)}};
+    const sourceOutput = path.join(archive, 'source.en.json');
+    if (args.includes('--source-only')) {
+        await writeFile(sourceOutput, JSON.stringify(source, null, 2) + '\n');
+        console.log(`Wrote canonical English source: ${authoringRows.length} messages (${sourceSha256})`);
+        process.exit(0);
+    }
     const locale = required('--locale').toLowerCase();
     const pairArg = option('--pair');
     const correctionsArg = option('--corrections');
     const outputPath = path.resolve(required('--output'));
     const codexMessagesPath = option('--codex-messages');
-    const source = JSON.parse(await readFile(path.join(archive, 'source.en.json'), 'utf8'));
+    const archivedSource = JSON.parse(await readFile(sourceOutput, 'utf8'));
     const catalogFile = JSON.parse(await readFile(path.join(archive, 'catalog.json'), 'utf8'));
     const language = catalogFile.languages?.find(entry => entry.tag === locale);
     if (!language) throw new Error(`unknown catalog language ${locale}`);
-    if (source.language !== 'en' || source.sourceLanguage !== 'en' || !source.messages || Array.isArray(source.messages)) {
-        throw new Error('archive English source metadata is invalid');
+    if (JSON.stringify(archivedSource.messages) !== JSON.stringify(source.messages) || archivedSource.provenance?.sourceSha256 !== sourceSha256) {
+        throw new Error('source.en.json is stale; run generate-fixed-copy.mjs --source-only');
     }
     const ids = Object.keys(source.messages);
-    if (ids.length !== 67 || new Set(ids).size !== 67) throw new Error('English source must contain 67 unique messages');
+    if (ids.length !== 19200 || new Set(ids).size !== 19200) throw new Error('English source must contain 19,200 unique messages');
 
-    const sourceSha256 = source.provenance?.sourceSha256;
     if (!/^[a-f0-9]{64}$/.test(String(sourceSha256 || ''))) throw new Error('canonical source hash is missing');
     if (codexMessagesPath) {
         if (correctionsArg) throw new Error('use --codex-messages or --corrections, not both');
@@ -42,7 +63,7 @@ try {
         const review = supplied.review;
         if (!messages || Array.isArray(messages) || Object.keys(messages).length !== ids.length ||
             ids.some(id => typeof messages[id] !== 'string' || !messages[id].trim())) {
-            throw new Error('Codex input must contain exactly the 67 source IDs with non-empty translations');
+            throw new Error('Codex input must contain exactly the 19,200 source IDs with non-empty translations');
         }
         if (!ids.some(id => messages[id] !== source.messages[id])) throw new Error('translation output is identical to English source');
         if (!review?.status || !review?.disposition || typeof review.nativeSpeakerReview !== 'boolean' || review.nativeSpeakerReview !== false) {
