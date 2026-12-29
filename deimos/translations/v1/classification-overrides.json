@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "0d2d36b10303b80be56d5e34113fd6943029265fdd0d9c05c573e63043656da8",
+  "entries": [
+    {
+      "id": "s_00829a1b7666e026a2bc6093e23cfb6e15401b7e98cf99e01a31ab78271c3cde",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 文件名与扩展名；必须原样保留。"
+    },
+    {
+      "id": "s_00e2ba0f54e367393473c32c8d3ae41084895e8e7d60e07dcba37a3216c3abe0",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 孤立序数词，缺少上下文；暂按原文保留。"
+    },
+    {
+      "id": "s_013428d7519ec51763a65e692a5dbcef58425b4f6da292d29d86f3663a7fd5c0",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 产品标题与版本号；保留原文。"
+    },
+    {
+      "id": "s_0351e58a8e1677f197d37d18444f1efc625c737269da566f74642fa91780cbc7",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 软件版本；保留原值。"
+    },
+    {
+      "id": "s_03d8a66d12d4941c543fa9f5ede9e5a2da7dd487c5f780860552fd20b158efbc",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 项目标题与版本号；保留原文。"
+    },
+    {
+      "id": "s_134ce153388bb05f6fd97463d44b09cac095a3abe4a398b6ad8fb9ad833f3093",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Standalone percentage value; preserve exact captured form."
+    },
+    {
+      "id": "s_158b111e47d2e0690b5109bbe0fed947ed91e2100e2195fcf86a11229e51d8fe",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Branded camel-case title preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_15a280f1e7609e7267f41182ab821d770af4bffe4737fc6140b8c7b15caaa4e7",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Standalone numeric fragment preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_1616604702144f1362354b1e68cab43d4954b09cfb705aab566fd5fb07b82052",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Nonlinguistic symbol or numeric fragment preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_1d263162d0ab77f13f1f0d693351a092131060cb6e7335c9ca2f7bde89b51e02",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Namespaced interface key preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_1de450b13e3a28a92415bbffddabb4e320c73d9e12da93494d0831dc76b59c25",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Branded camel-case title preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_2054362442bc0e9265a818d2009ebf33f66a0962885aa417b2643df6dce4956c",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_2189d9ee0e18da973e3f92bbd573d454baa4a0a622bc09f3df43c89e21ab487a",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_23568721179443221cb9c7d7f90f05e80f72a1794c2a0d676a57f9fb8a330443",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_26150a53022ce3b6bb40fe751e820106a1be088d085f3bc9774d35a8c1460334",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Namespaced interface key preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_269de770b942ed95cef5b9fa6bd826e3189a0c0472db276393b60df39d50aa36",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_276aac9fc8306a66348bc1e3f277de60b68c903ba4acac9ffad674f43a197aed",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Branded camel-case title preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_27e0825fa072a418fe760618727105625e732ca8e859cc0dfbf01b9c08efdd87",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_28eae292f400db3face51941bb8acbfd580b470fbeb199912fcfbde7c4e8b1b2",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_2cf8a31553689ebb848d55953010c507de4f54ee73e5e9d6bbfb2e17fc53b4ab",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Namespaced interface key preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_2e2018a167709a851d2b124c6813c24e1dc5501a44fae04ff1b926f733c11557",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_2e3f387294abae47ea1e208e8c98066a62d517cadee772fbc206a6f53fe7d7fc",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Branded camel-case title preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_2e80a02b2625f13ed77b26d6d1805b91a64feeec5104a5b6822ffff7eac1d3ff",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Nonlinguistic symbol or numeric fragment preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_2f1aa8f6c8a549125c99261f977dba309cdd5048707620cee98816c333d7a227",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_31442f35bf1f2a3b20280a18770e7bfc7c9a8042b5d5ad98a6528fbc305d4b74",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_33da31a946da8b055e453fed31197278ca87ea90b9ad05429eb9f22216d99409",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Nonlinguistic symbol or numeric fragment preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_34896f13e4c6738a58cbfaab997028ae62abe4c9ad4b280cff9415978c903fd8",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Namespaced interface key preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_39f623f669d75e90fb4f0c82885fce8f4f80fcbc8cd8471b80432dd9f861874a",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Namespaced interface key preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_3c41eaa91137731b92806c869cfa19bf704ee690f4c15d2560d825a3e57eb71b",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Branded camel-case title preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_3d303171e2763bc5e53e750aa5598d4a2dd621c34f9d6a6db9158b13a46cc7d4",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_3e0a3e66a2787ed6be1b335e8357720721039773fc8ad4b47371802ee2d6c3fb",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_40b537cfe4634d5092713c11a5dad541459938725060c7db860572f29755ab36",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Branded camel-case title preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_464b0c8c3c01e79c24c1e08c88a5c2d49a323e3317bff8210f1b51510bf16062",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_49c13be4db1b84369f7c8a1cdbd7aba75c9a5bbb593cf7cefccebf3073af53bf",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_49fcc7ae531259565c46a16d3a06ebd74712197d06c8ef883d0bdb2199f92eba",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: All-caps title with number preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_4a0ef14969892b2eabee9dd037076094b2620f50ab66bd838e39fb422fdfb8fb",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Branded camel-case title preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_4b90babc28938a69bfb6075e2bc437ad0231f9b3a9409e3ce4b260d8bcaf1e7f",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_4d6c32476ba4d4747e09f347c32ed65bf83b3832a0426a7d5806744a38b21644",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Nonlinguistic symbol or numeric fragment preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_4edbb60a3d60f90b81f1a1d36c5da60b5f4e590965c91d70a8e8bc23e716cc16",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_50fca20cef867cdfec17a9033daae56727c98cb3111182eaaad7865c7a661852",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Branded camel-case title preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_51fbb57945735f7bafa24a612946b383b5d60844feb99084b3f3cb73cb063ef7",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Branded camel-case title preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_547a43522dbc3e4c4ef161cebd9b275907b852fedc6a4d63a59f1cbc3be8c09a",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_557b1a9c8cfe934b6149ea84de17299d2a2e8ab01503fe39291f05fcebe0a2cd",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Nonlinguistic symbol or numeric fragment preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_58196183e86232a129bc91bca0d2e5592a57c2978853a98c3de20bb0448bff2b",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_5839b5c8f4c28459f7244fcb2e7f06eccc185d49b922da22ca9cf185cff35adb",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: Account handle or compact identifier preserved verbatim; no native-speaker review"
+    },
+    {
+      "id": "s_5ad020533b0e54d8aa639febe02f37547ef4ec97f54ecf1d33a68108a3825620",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 折扣百分比；保留原格式。"
+    },
+    {
+      "id": "s_5b9a8181f7b63daa46f2fa23d28d11d7efd406cd193a66982cd436491c15d862",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 折扣百分比；保留原格式。"
+    },
+    {
+      "id": "s_5ce4ba27b78175f4bb2c31ca295325127f74d3caad3d0a16ce38f35548d2e530",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 更新日志标题片段；保留原文等待完整上下文。"
+    },
+    {
+      "id": "s_5d5a053b6f97856b2fea438761a98c88219e40e1a0305c68bb3710895497930a",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 折扣百分比；保留原格式。"
+    },
+    {
+      "id": "s_5fffc9a409285b9bf3101b38af4e732052e482be63fd634ba65a7d59492f2e22",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 孤立序数片段；保留原文等待上下文。"
+    },
+    {
+      "id": "s_616d0ac9ba965b7bb3eb26b7ecedbba7e96d23e00252df873033c63e2ffbe963",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 折扣百分比；保留原格式。"
+    },
+    {
+      "id": "s_631eea3ea9d2ece92c58c4faf0bee66a304d164cfdfcad75dc7f8617e0aca2f1",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 版本号；保留原格式。"
+    },
+    {
+      "id": "s_63677dab7166965a2e371d16a9f958e03b620c7dea1739cc4c13455e8c18eb72",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 作品名称与版本标记；保留原文。"
+    },
+    {
+      "id": "s_6452b45a1d4d22d67052a8025f033d8d0002abbc39d379d686521712b06139ac",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 折扣百分比；保留原格式。"
+    },
+    {
+      "id": "s_645c2bdd28f117e89ee6f81be9f31135bc0fd498ceb10f1d2615f8cd6ea148b0",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 数量与时间语境不完整；保留原文。"
+    },
+    {
+      "id": "s_65963d74fb3c5a4d270ddcacc2f5bb8549be811d1885399f619cf72f82ae1157",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 孤立序数片段；保留原文等待上下文。"
+    },
+    {
+      "id": "s_659cf50a0c9c5a9752f185d7a012e2ff388967b4e1c52d422f2c349b51c16f7c",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 权限范围代码；保留原始标识。"
+    },
+    {
+      "id": "s_667b4f16db427078b426d5d2c283ebe2386fc87a462e0174ecf34c310b2d0abc",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 桌面角色扮演游戏系统名称；保留原文。"
+    },
+    {
+      "id": "s_66a43b605ea1a97cfded7e176290cef4190727027a1865139db26b7f58bb2e16",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 孤立序数片段；保留原文等待上下文。"
+    },
+    {
+      "id": "s_674577560db8d218d96fb1bb2185d712b740dce0bfecde8827894350fed81ad1",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 版本号；保留原格式。"
+    },
+    {
+      "id": "s_68856e15a5c27b74bb137d0cec8e7488f2b59e3a0c369f816de44cf029407ecc",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: API 路由；保留原始路径。"
+    },
+    {
+      "id": "s_69431b4c513005b55d8b63efe6e19958fb9855470b685e849b93038dd921d076",
+      "classification": "review",
+      "reason": "Existing zh checkpoint preserved this item after route failure; classify as review and decide per ID before assembly. Prior reason: 年代片段；保留原文等待上下文。"
+    }
+  ]
+}

@@ -19,10 +19,21 @@ if (!language || locale === 'en' || held.has(locale)) throw new Error(`${locale}
 const statePath = path.join(root, 'intake', locale, 'state.json');
 const state = JSON.parse(await readFile(statePath, 'utf8'));
 if (state.locale !== locale || state.sourceSha256 !== sourceSha256 || state.sourceArchiveSha256 !== sourceArchiveSha256) throw new Error('checkpoint source or locale hash differs from the current canonical source');
+const classification = JSON.parse(await readFile(path.join(root, 'classification.json'), 'utf8'));
+if (classification.sourceSha256 !== sourceSha256 || !Array.isArray(classification.entries)) throw new Error('classification is stale or malformed for the current canonical source');
+const classificationById = new Map(classification.entries.map(row => [row.id, row]));
 const ids = Object.keys(source.messages);
+if (classificationById.size !== ids.length || ids.some(id => !classificationById.has(id))) throw new Error('classification does not cover every source ID exactly once');
 const expected = new Set(ids);
 const messages = state.messages || {};
 const preserved = state.preserved || {};
+const reviewById = new Map();
+for (const batch of state.batches || []) {
+  for (const [id, review] of Object.entries(batch.routeById || {})) {
+    if (reviewById.has(id)) throw new Error(`duplicate per-ID route record ${id}`);
+    reviewById.set(id, review);
+  }
+}
 const seen = new Set();
 for (const [id, text] of Object.entries(messages)) {
   if (!expected.has(id)) throw new Error(`unknown translated ID ${id}`);
@@ -37,6 +48,24 @@ for (const [id, row] of Object.entries(preserved)) {
   if (row?.text !== source.messages[id] || typeof row.reason !== 'string' || !row.reason.trim()) throw new Error(`invalid preservation record ${id}`);
   messages[id] = row.text;
   seen.add(id);
+}
+for (const id of ids) {
+  const category = classificationById.get(id).classification;
+  if (category === 'translate') {
+    if (!Object.hasOwn(messages, id) || Object.hasOwn(preserved, id)) throw new Error(`translate-classified ID is not translated: ${id}`);
+  } else if (category === 'preserve_exact') {
+    if (!Object.hasOwn(preserved, id) || preserved[id]?.text !== source.messages[id] || Object.hasOwn(messages, id)) throw new Error(`preserve_exact ID is not preserved verbatim: ${id}`);
+  } else if (category === 'review') {
+    const review = reviewById.get(id);
+    if (!review || review.reviewStatus !== 'reviewed per ID' || typeof review.reviewer !== 'string' || !review.reviewer.trim() || typeof review.reason !== 'string' || !review.reason.trim()) {
+      throw new Error(`review-classified ID has no recorded per-ID decision: ${id}`);
+    }
+    if (review.disposition === 'translate') {
+      if (!Object.hasOwn(messages, id) || Object.hasOwn(preserved, id)) throw new Error(`reviewed translate disposition is not translated: ${id}`);
+    } else if (review.disposition === 'preserve_exact') {
+      if (!Object.hasOwn(preserved, id) || preserved[id]?.text !== source.messages[id] || Object.hasOwn(messages, id)) throw new Error(`reviewed preserve_exact disposition is not verbatim: ${id}`);
+    } else throw new Error(`invalid per-ID review disposition: ${id}`);
+  } else throw new Error(`unknown classification for ${id}`);
 }
 const missing = ids.filter(id => !seen.has(id));
 if (missing.length) throw new Error(`locale incomplete: ${seen.size}/${ids.length}; next missing ID ${missing[0]}`);
