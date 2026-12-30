@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "language": "zh",
+  "sourceSha256": "0d2d36b10303b80be56d5e34113fd6943029265fdd0d9c05c573e63043656da8",
+  "provenanceSidecar": {
+    "file": "zh.provenance.json",
+    "bytes": 10933943,
+    "sha256": "2afef92c05bbace8f7f78179fd0b185ee6d22ce18a21530ccb281345684e7710"
+  },
+  "provenanceSummary": {
+    "generator": "route-mixed",
+    "sourceSha256": "0d2d36b10303b80be56d5e34113fd6943029265fdd0d9c05c573e63043656da8",
+    "route": [],
+    "review": {
+      "status": "Per-batch review outcomes are recorded in provenance.batches; no unrecorded review is claimed.",
+      "disposition": "First complete captured-corpus translation. Native-speaker review is complete only if every batch records it.",
+      "nativeSpeakerReview": false
+    }
+  },
+  "expectedMessages": 19200,
+  "coveredMessages": 19200,
+  "complete": true,
+  "mapping": "unsupported",
+  "fallbackLanguage": null,
+  "translationPath": [],
+  "shards": [
+    {
+      "id": "0000",
+      "file": "zh.0000.json",
+      "sha256": "98822e3e8997948e269a58cb848161d3878479998573b609db21d9d08722682b",
+      "bytes": 196466,
+      "messages": 1687
+    },
+    {
+      "id": "0001",
+      "file": "zh.0001.json",
+      "sha256": "7c0d2b4f2bfe219efde733ee0b1872de3223eff19a7826d3b02326d01895b835",
+      "bytes": 196604,
+      "messages": 1708
+    },
+    {
+      "id": "0002",
+      "file": "zh.0002.json",
+      "sha256": "6ba4fc8f082203cabc65904779ade20bb40232fce1f14af521ea082ec7dccac7",
+      "bytes": 196530,
+      "messages": 1683
+    },
+    {
+      "id": "0003",
+      "file": "zh.0003.json",
+      "sha256": "acf6d28a3dcfb652c6621c5b2d2dfdf4cb31003dd389e4f033fb2a7a56317eda",
+      "bytes": 196525,
+      "messages": 1668
+    },
+    {
+      "id": "0004",
+      "file": "zh.0004.json",
+      "sha256": "1e9020d91ad1a7373b0e586e24e884e8d52204a6223fbd978d77bcae33668d96",
+      "bytes": 196461,
+      "messages": 1681
+    },
+    {
+      "id": "0005",
+      "file": "zh.0005.json",
+      "sha256": "f09c9896f3e8b840ebb70041d97aeddc7e3555f415c582ee1f5e47a641f19c1c",
+      "bytes": 196552,
+      "messages": 1643
+    },
+    {
+      "id": "0006",
+      "file": "zh.0006.json",
+      "sha256": "4c707080641aed2ffeec61f96c965fd4e4d295784956c46dd310879c7825a0d7",
+      "bytes": 196513,
+      "messages": 1689
+    },
+    {
+      "id": "0007",
+      "file": "zh.0007.json",
+      "sha256": "9c64954f5a3d3b475c59b06da21ec567cb2f0fbe9944ee201ab14f659fc746f2",
+      "bytes": 196599,
+      "messages": 1656
+    },
+    {
+      "id": "0008",
+      "file": "zh.0008.json",
+      "sha256": "f7aa7b8a520cc07ef2dab5521ea125d4619fe759da8bcd13fabdd200b600511b",
+      "bytes": 196601,
+      "messages": 1688
+    },
+    {
+      "id": "0009",
+      "file": "zh.0009.json",
+      "sha256": "5b355b90ed47b893c4bafeef1255b5b9768a23ffbf8faa4cffaf7fbd2adb38d8",
+      "bytes": 196507,
+      "messages": 1650
+    },
+    {
+      "id": "0010",
+      "file": "zh.0010.json",
+      "sha256": "1d65ed0e59ab40321fc04ea17ae1d5fa3b77b0fb0ed847660b08bd499398129d",
+      "bytes": 196538,
+      "messages": 1681
+    },
+    {
+      "id": "0011",
+      "file": "zh.0011.json",
+      "sha256": "cefeccb11124309eae2d9688fbbaf35ddc541631f8f7d4d517d5c4633190d548",
+      "bytes": 88719,
+      "messages": 766
+    }
+  ]
+}
