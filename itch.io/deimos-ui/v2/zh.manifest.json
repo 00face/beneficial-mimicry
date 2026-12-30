@@ -4,13 +4,15 @@
   "sourceSha256": "0d2d36b10303b80be56d5e34113fd6943029265fdd0d9c05c573e63043656da8",
   "provenanceSidecar": {
     "file": "zh.provenance.json",
-    "bytes": 10933943,
-    "sha256": "2afef92c05bbace8f7f78179fd0b185ee6d22ce18a21530ccb281345684e7710"
+    "bytes": 10933958,
+    "sha256": "4ceeb70c3bf4ed6e6976ad6d06645ecbb239fed33a9061afc036bae5e746032b"
   },
   "provenanceSummary": {
     "generator": "route-mixed",
     "sourceSha256": "0d2d36b10303b80be56d5e34113fd6943029265fdd0d9c05c573e63043656da8",
-    "route": [],
+    "route": [
+      "en-zh"
+    ],
     "review": {
       "status": "Per-batch review outcomes are recorded in provenance.batches; no unrecorded review is claimed.",
       "disposition": "First complete captured-corpus translation. Native-speaker review is complete only if every batch records it.",
@@ -20,9 +22,11 @@
   "expectedMessages": 19200,
   "coveredMessages": 19200,
   "complete": true,
-  "mapping": "unsupported",
+  "mapping": "direct",
   "fallbackLanguage": null,
-  "translationPath": [],
+  "translationPath": [
+    "en-zh"
+  ],
   "shards": [
     {
       "id": "0000",

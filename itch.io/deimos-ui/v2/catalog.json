@@ -13,8 +13,10 @@
       "countedAs": "unspecified",
       "estimateDate": null,
       "wikidataId": "Q7850",
-      "fixedCopyMapping": "unsupported",
-      "translationPath": [],
+      "fixedCopyMapping": "direct",
+      "translationPath": [
+        "en-zh"
+      ],
       "fallbackLanguage": null
     },
     {

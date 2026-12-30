@@ -2,7 +2,9 @@
   "generator": "route-mixed",
   "sourceSha256": "0d2d36b10303b80be56d5e34113fd6943029265fdd0d9c05c573e63043656da8",
   "sourceArchiveSha256": "a45003f469727303628e0789c3d1d080abc82ad0afe95b8990fbf2a2f580416b",
-  "route": [],
+  "route": [
+    "en-zh"
+  ],
   "actualRoutes": [
     "Exact source-text match migrated from existing legacy dictionary",
     "Codex direct after installed Argos English-to-Chinese was rejected on sample quality, exact legacy dictionary matches were exhausted, and no suitable free keyless API route was established.",
