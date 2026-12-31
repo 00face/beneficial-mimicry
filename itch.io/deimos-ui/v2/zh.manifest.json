@@ -112,5 +112,13 @@
       "bytes": 88719,
       "messages": 766
     }
-  ]
+  ],
+  "lexiconSidecar": {
+    "file": "zh.lexicon.json",
+    "bytes": 277688,
+    "sha256": "b1b4cd32adbf45afa2298983bb0980bcbcd6d9b5e2dd4f3aecd0821263103640",
+    "entries": 884,
+    "tagPages": 21,
+    "tagLabels": 831
+  }
 }
